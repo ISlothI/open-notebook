@@ -28,4 +28,4 @@ Checks run without network access, as the calling user, with all capabilities dr
 - The first run takes longer because the image is built.
 - Debian packages (git, curl) are not pinned to exact versions, because Debian removes superseded ones; the base image digest limits the drift. The linter exception has a review date.
 - Updating a tool means changing two lines per tool in the lock file, after checking the official release.
-- The future `ops` target will mount the Docker socket, which equals administrator access to the host. It will be limited to the targets that need it.
+- The `ops` target (release, cluster and infrastructure tools, Ansible pinned by hashes) is the only one that gets the Docker socket, which equals administrator access to the host. Only `tools/dev/ops.sh` mounts it.
