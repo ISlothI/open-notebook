@@ -8,5 +8,9 @@ rendered=$(mktemp -d)
 trap 'rm -rf "$rendered"' EXIT
 
 helm lint --quiet --strict "$chart"
-helm template open-notebook "$chart" --set api.replicas=2 > "$rendered/manifests.yaml"
+# Rendered as Flux renders a published chart: with build metadata in its version.
+helm package --version 0.0.0+0123456789ab --app-version 0.0.0 --destination "$rendered" "$chart" > /dev/null
+helm template open-notebook "$rendered/open-notebook-0.0.0+0123456789ab.tgz" --set api.replicas=2 \
+  > "$rendered/manifests.yaml"
 kubeconform -strict -summary -kubernetes-version "$kubernetes_version" "$rendered/manifests.yaml"
+/opt/ansible/bin/python tools/checks/labels.py "$rendered/manifests.yaml"
