@@ -160,9 +160,21 @@ cluster-down: toolbox-ops ## Delete the local cluster; backups and certificates 
 kubectl: toolbox-ops ## Run kubectl against the local cluster, e.g. make kubectl ARGS="get pods -A"
 	@$(OPS) kubectl $(ARGS)
 
+.PHONY: promote
+promote: toolbox-ops ## Propose the version running on staging for prod, as a pull request
+	@tools/release/promote.sh
+
+.PHONY: reconcile
+reconcile: toolbox-ops ## Make Flux apply the latest commit of main now instead of within a minute
+	@$(OPS) flux reconcile kustomization flux-sync --namespace flux-system --with-source
+
+.PHONY: status
+status: toolbox-ops ## Show what Flux deploys and how the environments are doing
+	@$(OPS) flux get all --all-namespaces
+
 .PHONY: deploy-local
-deploy-local: toolbox-ops ## Deploy the locally built images, e.g. make scan deploy-local ENV=staging
-	@tools/dev/deploy-local.sh $(ENV)
+deploy-local: toolbox-ops ## Deploy the locally built images to the preview environment
+	@tools/dev/deploy-local.sh preview
 
 .PHONY: smoke-cluster
 smoke-cluster: ## Check an environment of the cluster from outside, e.g. make smoke-cluster ENV=staging

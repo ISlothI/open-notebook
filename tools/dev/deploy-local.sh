@@ -1,9 +1,10 @@
 #!/bin/sh
 # Deploys locally built images to one environment of the local cluster, without the registry.
-# For testing changes before they are released; environments normally follow Git through Flux.
+# For testing changes before they are released, in the preview environment; staging and prod
+# follow Git through Flux.
 set -eu
 
-environment=${1:-staging}
+environment=${1:-preview}
 host=$([ "$environment" = prod ] && echo open-notebook.localhost || echo "$environment.open-notebook.localhost")
 
 tools/dev/ops.sh k3d image import --cluster open-notebook --mode direct \

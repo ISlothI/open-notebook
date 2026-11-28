@@ -1,5 +1,8 @@
 locals {
-  namespaces = { for name, _ in var.environments : name => "open-notebook-${name}" }
+  environments = merge(var.environments, var.preview_environment ? {
+    preview = { memory_limit = "2Gi", cpu_limit = "4" }
+  } : {})
+  namespaces = { for name, _ in local.environments : name => "open-notebook-${name}" }
   # Changes whenever Ansible renews the certificate; the certificate itself is public.
   tls_revision = parseint(substr(filesha256("${var.tls_dir}/tls.crt"), 0, 12), 16)
 }
@@ -20,7 +23,7 @@ resource "kubernetes_namespace_v1" "environment" {
 
 # One environment cannot starve the other of memory on the shared node.
 resource "kubernetes_resource_quota_v1" "environment" {
-  for_each = var.environments
+  for_each = local.environments
 
   metadata {
     name      = "environment"
@@ -36,7 +39,7 @@ resource "kubernetes_resource_quota_v1" "environment" {
 }
 
 resource "kubernetes_limit_range_v1" "environment" {
-  for_each = var.environments
+  for_each = local.environments
 
   metadata {
     name      = "defaults"
@@ -53,14 +56,14 @@ resource "kubernetes_limit_range_v1" "environment" {
 
 # Generated during the run and written only to the cluster: never in Git, plan or state.
 ephemeral "random_password" "database" {
-  for_each = var.environments
+  for_each = local.environments
 
   length  = 32
   special = false
 }
 
 resource "kubernetes_secret_v1" "database" {
-  for_each = var.environments
+  for_each = local.environments
 
   metadata {
     name      = "open-notebook-database"
@@ -73,7 +76,7 @@ resource "kubernetes_secret_v1" "database" {
 }
 
 resource "kubernetes_secret_v1" "tls" {
-  for_each = var.environments
+  for_each = local.environments
 
   metadata {
     name      = "open-notebook-tls"

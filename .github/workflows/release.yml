@@ -148,3 +148,20 @@ jobs:
           name: sbom-and-verification
           path: .local/reports
           retention-days: 90
+
+  staging:
+    name: Release to staging
+    needs: [version, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # Needed to push the new version of staging to main.
+          persist-credentials: true
+      - run: tools/release/update-staging.sh "$VERSION"
