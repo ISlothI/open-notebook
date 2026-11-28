@@ -101,3 +101,13 @@ Assistant: Claude Code (Claude Opus 5.5). Human reviews are recorded only if the
 | Human decision | The student raised the memory of Docker Desktop to 5 GB |
 | Verification | Second run without changes, secrets absent from the state, network paths probed, browser tests in the cluster, rotation runbook exercised ([evidence](../evidence/phase-07-kubernetes.md)) |
 | AI mistakes found | The first resource limits did not fit the quota; the quota did not allow a rolling update. Twice, commands were chained so that commits ran after a failed check; the unpushed commits were undone and redone. A browser test relied on an interception that is not reliable during page unload |
+
+## 2026-11-28 – Phase 8, GitOps
+
+| | |
+|---|---|
+| Task | Flux, automated staging release, promotion, rollback |
+| AI proposal | Flux from the community chart, signature verification in the cluster, promotion started locally because only the local machine sees staging |
+| Human decision | After several hours the student questioned the depth of the exercises; the remaining phases were reduced to what the requirements need, with one pull request per phase |
+| Verification | Real releases, promotion, rollback, drift and signature experiments ([evidence](../evidence/phase-08-gitops.md)) |
+| AI mistakes found | Four defects of the deployment configuration surfaced only with real releases (label, quota deadlock, rollback setting, strategy change); one of them caused a three-minute prod outage during the rollback exercise. The AI first tried to push a work-in-progress commit with `--no-verify`; the permission system refused it, and the commit was made properly |
