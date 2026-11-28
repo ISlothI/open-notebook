@@ -1,0 +1,20 @@
+# The version of the application in prod. Raised only by a promotion pull request (make promote).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: open-notebook
+spec:
+  interval: 10m
+  url: oci://ghcr.io/islothi/charts/open-notebook
+  ref:
+    tag: "0.1.3"
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  # Only charts signed by the release workflow of this repository are accepted. The chart pins
+  # its images by digest, so the signature covers them as well.
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github\.com/ISlothI/open-notebook/\.github/workflows/release\.yml@refs/heads/main$

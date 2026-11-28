@@ -1,0 +1,6 @@
+# The desired state of every environment. Flux applies this directory from the main branch.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - staging
+  - prod
