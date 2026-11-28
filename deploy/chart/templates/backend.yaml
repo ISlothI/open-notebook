@@ -83,6 +83,10 @@ metadata:
   labels: {{- include "open-notebook.labels" $worker | nindent 4 }}
 spec:
   replicas: {{ .Values.worker.replicas }}
+  # Jobs survive a short pause, and replacing instead of adding a pod keeps the memory of an
+  # environment within its quota during a release.
+  strategy:
+    type: Recreate
   selector:
     matchLabels: {{- include "open-notebook.selector" $worker | nindent 6 }}
   template:
@@ -138,6 +142,9 @@ metadata:
   labels: {{- include "open-notebook.labels" $embedder | nindent 4 }}
 spec:
   replicas: {{ .Values.embedder.replicas }}
+  # Search falls back to words while it restarts, so it is replaced like the worker.
+  strategy:
+    type: Recreate
   selector:
     matchLabels: {{- include "open-notebook.selector" $embedder | nindent 6 }}
   template:
