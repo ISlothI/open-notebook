@@ -14,5 +14,6 @@ exec docker run --rm --interactive $terminal --network host \
   --volume "$socket:$socket" --volume "$PWD:/workspace" \
   --env HOST_WORKSPACE="$PWD" --env KUBECONFIG=/workspace/.local/kubeconfig \
   --env TF_PLUGIN_CACHE_DIR=/workspace/.local/tofu/plugins --env TF_IN_AUTOMATION=1 \
+  --env TF_VAR_git_branch \
   --env ANSIBLE_FORCE_COLOR="${ANSIBLE_FORCE_COLOR:-0}" \
   "$image" "$@"
