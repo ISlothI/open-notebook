@@ -1,0 +1,32 @@
+name: publish-release
+
+# A merged promotion is what users get: tag it and describe what changed since the last one.
+on:
+  push:
+    branches: [main]
+    paths: [deploy/envs/prod/release.yaml]
+
+permissions: {}
+
+jobs:
+  release:
+    name: Tag the version running in prod
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(sed -n 's/^    tag: "\(.*\)"$/\1/p' deploy/envs/prod/release.yaml)
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version exists already (a rollback to an earlier version)"
+            exit 0
+          fi
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Open Notebook $version" \
+            --generate-notes --notes "Chart: \`oci://ghcr.io/islothi/charts/open-notebook:$version\` (signed; verify with \`tools/release/verify.sh $version\`)."
