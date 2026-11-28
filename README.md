@@ -42,6 +42,18 @@ Then open <https://localhost:9443>. The certificate is issued by a local CA crea
 
 `make help` lists all targets. Contributors enable the git hooks once per clone with `make hooks`.
 
+## Local cluster and GitOps
+
+Needs about 4.5 GiB of memory for Docker.
+
+```sh
+make cluster        # cluster, namespaces, secrets, Flux; then Flux deploys staging and prod from Git
+make status         # what Flux deploys and whether it is ready
+make smoke-cluster ENV=staging
+```
+
+Staging is at <https://staging.open-notebook.localhost:8443>, prod at <https://open-notebook.localhost:8443>. The certificates come from a local authority in `.local/tls/ca.crt`, which browsers do not trust by default. `make cluster-check` proves that the cluster matches its code, `make promote` proposes the version of staging for prod, and `make cluster-down` deletes the cluster.
+
 ## Repository
 
 | Path | Content |

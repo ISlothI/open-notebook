@@ -273,10 +273,12 @@ flowchart LR
 | Update | automatic commit after a successful release | manual promotion with an approved PR |
 | Backup | none (sample data) | hourly |
 
-**Release process**
+**Release process** (details in [ADR 0008](adr/0008-flux-for-gitops.md))
 1. The `release` workflow commits the new chart version to `deploy/envs/staging`. A push made with `GITHUB_TOKEN` starts no new workflow, so there is no loop and no extra credential.
 2. Flux verifies the chart signature and deploys it. An init container migrates the database under an advisory lock before the api starts.
-3. The `promote` workflow opens a PR that sets the same version in `deploy/envs/prod`, after checking the signature. Merging it is the approval.
+3. `make promote` checks that staging is ready with that version, verifies the signatures, and opens a pull request that sets the same version in `deploy/envs/prod`. Merging it is the approval; the `publish-release` workflow then creates a GitHub release.
+
+The clean-room workflow adds a temporary `preview` environment for the images of the change under test, while Flux deploys the released version to staging from the branch under test.
 
 **Rollback.** Automatic: if the new pods do not become ready, Flux rolls back to the previous release. Manual: `git revert` of the version commit. Both are exercised with a deliberately broken release. The database is not rolled back: thanks to expand/contract migrations the previous version runs on the new schema.
 
