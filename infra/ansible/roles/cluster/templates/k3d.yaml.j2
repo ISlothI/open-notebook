@@ -1,0 +1,26 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: {{ cluster_name }}
+servers: 1
+agents: 0
+image: {{ cluster_image }}
+kubeAPI:
+  hostIP: 127.0.0.1
+  hostPort: "{{ api_port }}"
+ports:
+  - port: 127.0.0.1:{{ https_port }}:443
+    nodeFilters: [loadbalancer]
+volumes:
+  # Backups live outside the cluster, so that they survive its deletion.
+  - volume: {{ host_workspace }}/.local/backups:/backups
+    nodeFilters: ["server:0"]
+options:
+  k3s:
+    extraArgs:
+      # Not needed: there is no autoscaling, and Prometheus collects the metrics.
+      - arg: --disable=metrics-server
+        nodeFilters: ["server:*"]
+  kubeconfig:
+    updateDefaultKubeconfig: false
+    switchCurrentContext: false

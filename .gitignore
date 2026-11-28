@@ -8,6 +8,8 @@
 
 # OpenTofu
 .terraform/
+# The provider lock file is committed.
+!.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfvars

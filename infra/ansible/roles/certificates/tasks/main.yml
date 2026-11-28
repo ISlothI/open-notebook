@@ -1,0 +1,44 @@
+# A local certificate authority, so that browsers and tests can verify the cluster's TLS.
+# The files are created once; deleting them and running again renews them.
+- name: Create the directory of the certificates
+  ansible.builtin.file:
+    path: "{{ tls_dir }}"
+    state: directory
+    mode: "0700"
+
+- name: Create the local certificate authority
+  ansible.builtin.command:
+    cmd: >-
+      openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825
+      -subj "/CN=Open Notebook local CA" -keyout ca.key -out ca.crt
+      -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign
+    chdir: "{{ tls_dir }}"
+    creates: "{{ tls_dir }}/ca.crt"
+
+- name: Describe the server certificate
+  ansible.builtin.template:
+    src: leaf.ext.j2
+    dest: "{{ tls_dir }}/leaf.ext"
+    mode: "0600"
+  register: leaf_description
+
+- name: Remove a server certificate for other host names
+  ansible.builtin.file:
+    path: "{{ tls_dir }}/tls.crt"
+    state: absent
+  when: leaf_description.changed
+
+- name: Create the server certificate
+  ansible.builtin.shell:
+    cmd: >-
+      openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes
+      -subj "/CN={{ tls_hosts[0] }}" -keyout tls.key |
+      openssl x509 -req -CA ca.crt -CAkey ca.key -days 397 -extfile leaf.ext -out tls.crt
+    chdir: "{{ tls_dir }}"
+    creates: "{{ tls_dir }}/tls.crt"
+
+- name: Keep the private keys private
+  ansible.builtin.file:
+    path: "{{ tls_dir }}/{{ item }}"
+    mode: "0600"
+  loop: [ca.key, tls.key]

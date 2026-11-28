@@ -1,0 +1,7 @@
+- name: Prepare the host and start the local cluster
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - preflight
+    - certificates
+    - cluster
