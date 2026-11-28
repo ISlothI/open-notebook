@@ -20,7 +20,8 @@ REGISTRY=ghcr.io/islothi REPOSITORY=ISlothI/open-notebook \
   TOOLBOX="docker run --rm open-notebook-toolbox:ops" tools/release/verify.sh "$version" > /dev/null
 echo "signatures of $version verified"
 
-branch="release/prod-$version"
+# A version may be promoted again after a rollback, so the branch name is unique.
+branch="release/prod-$version-$(date -u +%Y%m%d%H%M)"
 git switch --quiet --create "$branch" origin/main
 tools/release/set-version.sh prod "$version"
 git commit --quiet --all --message "chore(deploy): promote $version to prod"
