@@ -1,0 +1,217 @@
+T                      K               R                   M
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-75b789dbb4-7z8hn to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-worker-5f57bdb7c5-b2qwg to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-embedder-7b99c4fbd7-8zklv to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-embedder-c95cb6dff-sjqmx to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-6d6d86b4f6-kvq8r to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-database-0 to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-75b789dbb4-fh6gd to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-web-6cc9cb84c5-q69gl to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-75b789dbb4-46sbp to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-web-6df6b5df59-rztlm to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-database-0 to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-worker-64d8448675-wnmd8 to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-75b789dbb4-nxw5z to k3d-open-notebook-server-0
+<nil>                  Pod             Scheduled           Successfully assigned open-notebook-prod/open-notebook-api-6d6d86b4f6-vj58z to k3d-open-notebook-server-0
+2026-11-28T21:53:17Z   OCIRepository   ArtifactUpToDate    artifact up-to-date with remote revision: '0.1.4@sha256:83c833e72936c7ee61e8c81fbf2afb4f094b52eb17c7205d69a9bca9bc9b4006'
+2026-11-28T21:57:09Z   OCIRepository   NewArtifact         stored artifact with revision '0.1.7@sha256:e231088091162733aac5108ea2243f8926ae1d88f5bf7384ba3dd7b33aef3fe6' from 'oci://ghcr.io/islothi/charts/open-notebook'
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-worker-5f57bdb7c5 from 1 to 0
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-w8s4s" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-2z9mt" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-4x8xb" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-shwsz" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled up replica set open-notebook-api-75b789dbb4 from 0 to 1
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-embedder-7b99c4fbd7 from 1 to 0
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-j7ppx" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled up replica set open-notebook-embedder-c95cb6dff from 0 to 1
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-bpmhq" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      SuccessfulCreate    Created pod: open-notebook-api-75b789dbb4-fh6gd
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-bv8f8" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-64xtn" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   ReplicaSet      SuccessfulCreate    Created pod: open-notebook-web-6df6b5df59-rztlm
+2026-11-28T21:57:10Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-rfcj5" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled up replica set open-notebook-web-6df6b5df59 from 0 to 1
+2026-11-28T21:57:10Z   Pod             Killing             Stopping container postgresql
+2026-11-28T21:57:10Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-worker-5f57bdb7c5-crqnv
+2026-11-28T21:57:10Z   Pod             Killing             Stopping container worker
+2026-11-28T21:57:10Z   Deployment      ScalingReplicaSet   Scaled up replica set open-notebook-worker-64d8448675 from 0 to 1
+2026-11-28T21:57:10Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-embedder-7b99c4fbd7-pssb9
+2026-11-28T21:57:10Z   Pod             Killing             Stopping container embedder
+2026-11-28T21:57:11Z   Pod             Started             Container started
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-qsqlc" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:11Z   Pod             Unhealthy           Readiness probe failed: Get "http://10.42.0.28:8001/api/health/ready": dial tcp 10.42.0.28:8001: connect: connection refused
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-5d8rg" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-67c55" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-ctwpp" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-rw2ck" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:11Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-web@sha256:ad10cb21758d362d2d249bc08add9370b4dce42819fe72e4d365d78eee77828e" already present on machine and can be accessed by the pod
+2026-11-28T21:57:11Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:11Z   Pod             Created             Container created
+2026-11-28T21:57:11Z   Pod             Created             Container created
+2026-11-28T21:57:11Z   Pod             Started             Container started
+2026-11-28T21:57:11Z   Pod             Unhealthy           Readiness probe failed: Get "http://10.42.0.104:8080/healthz": dial tcp 10.42.0.104:8080: connect: connection refused
+2026-11-28T21:57:11Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-wwgm6" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:12Z   Pod             Created             Container created
+2026-11-28T21:57:12Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-database@sha256:ce8385be2ae4341efd0bd45a2f80f14ffff48786883339b089be7ce1632e94e9" already present on machine and can be accessed by the pod
+2026-11-28T21:57:12Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-worker-64d8448675-8n622" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:12Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-r4kwb" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:13Z   ReplicaSet      FailedCreate        Error creating: pods "open-notebook-embedder-c95cb6dff-4cfnc" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:13Z   Pod             Started             Container started
+2026-11-28T21:57:13Z   Pod             Unhealthy           Readiness probe failed: 127.0.0.1:5432 - no response
+
+2026-11-28T21:57:13Z   ReplicaSet      FailedCreate        (combined from similar events): Error creating: pods "open-notebook-worker-64d8448675-vb4cg" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T21:57:15Z   Pod             Created             Container created
+2026-11-28T21:57:15Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:16Z   Pod             Killing             Stopping container web
+2026-11-28T21:57:16Z   ReplicaSet      SuccessfulCreate    Created pod: open-notebook-worker-64d8448675-wnmd8
+2026-11-28T21:57:16Z   Pod             Started             Container started
+2026-11-28T21:57:16Z   ReplicaSet      SuccessfulCreate    Created pod: open-notebook-embedder-c95cb6dff-sjqmx
+2026-11-28T21:57:16Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-web-6cc9cb84c5 from 1 to 0
+2026-11-28T21:57:17Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-web-6cc9cb84c5-v86lz
+2026-11-28T21:57:17Z   Pod             Started             Container started
+2026-11-28T21:57:17Z   Pod             Created             Container created
+2026-11-28T21:57:17Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:17Z   Pod             Started             Container started
+2026-11-28T21:57:17Z   Pod             Created             Container created
+2026-11-28T21:57:17Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:21Z   Pod             Unhealthy           Startup probe failed: Get "http://10.42.0.103:8000/api/health/live": dial tcp 10.42.0.103:8000: connect: connection refused
+2026-11-28T21:57:21Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:21Z   Pod             Created             Container created
+2026-11-28T21:57:22Z   Pod             Unhealthy           Readiness probe failed: dial tcp 10.42.0.106:9100: connect: connection refused
+2026-11-28T21:57:22Z   Pod             Started             Container started
+2026-11-28T21:57:23Z   Pod             Killing             Stopping container api
+2026-11-28T21:57:23Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:23Z   ReplicaSet      SuccessfulCreate    Created pod: open-notebook-api-75b789dbb4-7z8hn
+2026-11-28T21:57:23Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-api-6d6d86b4f6-jxpwk
+2026-11-28T21:57:23Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-api-6d6d86b4f6 from 2 to 1
+2026-11-28T21:57:23Z   Pod             Started             Container started
+2026-11-28T21:57:23Z   Deployment      ScalingReplicaSet   Scaled up replica set open-notebook-api-75b789dbb4 from 1 to 2
+2026-11-28T21:57:23Z   Pod             Created             Container created
+2026-11-28T21:57:26Z   Pod             Unhealthy           Startup probe failed: Get "http://10.42.0.107:8001/api/health/live": dial tcp 10.42.0.107:8001: connect: connection refused
+2026-11-28T21:57:27Z   Pod             Pulled              Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:57:27Z   Pod             Created             Container created
+2026-11-28T21:57:28Z   Pod             Started             Container started
+2026-11-28T21:57:29Z   Pod             Unhealthy           Readiness probe failed: Get "http://10.42.0.21:8000/api/health/ready": dial tcp 10.42.0.21:8000: connect: connection refused
+2026-11-28T21:57:31Z   Pod             Unhealthy           Startup probe failed: Get "http://10.42.0.108:8000/api/health/live": dial tcp 10.42.0.108:8000: connect: connection refused
+2026-11-28T21:57:33Z   Pod             Killing             Stopping container api
+2026-11-28T21:57:33Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-api-6d6d86b4f6-c5gqk
+2026-11-28T21:57:33Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-api-6d6d86b4f6 from 1 to 0
+2026-11-28T21:57:35Z   HelmRelease     UpgradeSucceeded    Helm upgrade succeeded for release open-notebook-prod/open-notebook.v3 with chart open-notebook@0.1.7+e23108809116
+2026-11-28T21:57:39Z   Pod             Unhealthy           Readiness probe failed: Get "http://10.42.0.22:8000/api/health/ready": dial tcp 10.42.0.22:8000: connect: connection refused
+2026-11-28T21:58:06Z   Pod             Killing             Stopping container api
+2026-11-28T21:58:06Z   Pod             Killing             Stopping container api
+2026-11-28T21:58:06Z   Deployment      ScalingReplicaSet   Scaled down replica set open-notebook-api-75b789dbb4 from 2 to 0
+2026-11-28T21:58:06Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-api-75b789dbb4-7z8hn
+2026-11-28T21:58:06Z   ReplicaSet      SuccessfulDelete    Deleted pod: open-notebook-api-75b789dbb4-fh6gd
+2026-11-28T21:58:09Z   HelmRelease     DriftCorrected      Cluster state of release open-notebook-prod/open-notebook.v3 has been corrected:
+Deployment/open-notebook-prod/open-notebook-api configured
+2026-11-28T21:58:09Z   HelmRelease     DriftDetected       Cluster state of release open-notebook-prod/open-notebook.v3 has drifted from the desired state:
+Deployment/open-notebook-prod/open-notebook-api changed (0 additions, 1 changes, 0 removals)
+2026-11-28T21:58:09Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-api-75b789dbb4-nxw5z
+2026-11-28T21:58:09Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-api-75b789dbb4-46sbp
+2026-11-28T21:58:09Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-api-75b789dbb4 from 0 to 2
+2026-11-28T21:58:10Z   Pod             Created                      Container created
+2026-11-28T21:58:10Z   Pod             Started                      Container started
+2026-11-28T21:58:10Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:58:10Z   Pod             Started                      Container started
+2026-11-28T21:58:10Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:58:10Z   Pod             Created                      Container created
+2026-11-28T21:58:13Z   Pod             Unhealthy                    Readiness probe failed: Get "http://10.42.0.108:8000/api/health/ready": dial tcp 10.42.0.108:8000: connect: connection refused
+2026-11-28T21:58:13Z   Pod             Unhealthy                    Readiness probe failed: Get "http://10.42.0.103:8000/api/health/ready": dial tcp 10.42.0.103:8000: connect: connection refused
+2026-11-28T21:58:16Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:58:16Z   Pod             Started                      Container started
+2026-11-28T21:58:16Z   Pod             Created                      Container created
+2026-11-28T21:58:16Z   Pod             Started                      Container started
+2026-11-28T21:58:16Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:e4f54e64f73a34c17319328e65bc1ac6cee65a1406f23ee7952eaeb439499e71" already present on machine and can be accessed by the pod
+2026-11-28T21:58:16Z   Pod             Created                      Container created
+2026-11-28T21:58:19Z   Pod             Unhealthy                    Startup probe failed: Get "http://10.42.0.109:8000/api/health/live": dial tcp 10.42.0.109:8000: connect: connection refused
+2026-11-28T21:58:19Z   Pod             Unhealthy                    Startup probe failed: Get "http://10.42.0.110:8000/api/health/live": dial tcp 10.42.0.110:8000: connect: connection refused
+2026-11-28T22:07:10Z   OCIRepository   GarbageCollectionSucceeded   garbage collected 1 artifacts
+2026-11-28T22:07:11Z   OCIRepository   ArtifactUpToDate             artifact up-to-date with remote revision: '0.1.7@sha256:e231088091162733aac5108ea2243f8926ae1d88f5bf7384ba3dd7b33aef3fe6'
+2026-11-28T22:07:33Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-api-6d6d86b4f6 from 0 to 1
+2026-11-28T22:07:33Z   OCIRepository   NewArtifact                  stored artifact with revision '0.1.4@sha256:83c833e72936c7ee61e8c81fbf2afb4f094b52eb17c7205d69a9bca9bc9b4006' from 'oci://ghcr.io/islothi/charts/open-notebook'
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-knmh2" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-n8th9" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-g2lqb" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-j6wfd" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-worker-5f57bdb7c5 from 0 to 1
+2026-11-28T22:07:34Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-api-6d6d86b4f6-kvq8r
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-mn5xf" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-embedder-7b99c4fbd7 from 0 to 1
+2026-11-28T22:07:34Z   Pod             Killing                      Stopping container postgresql
+2026-11-28T22:07:34Z   StatefulSet     SuccessfulDelete             Delete Pod open-notebook-database-0 in StatefulSet open-notebook-database successful
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-wlv46" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-ss6kj" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-web@sha256:5485fb68b60fccb6863fb54aa32b3f495c020090e7afaada909153a727b5133c" already present on machine and can be accessed by the pod
+2026-11-28T22:07:34Z   Pod             Created                      Container created
+2026-11-28T22:07:34Z   Pod             Started                      Container started
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-qdfg8" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-c5ljn" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-p756d" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-web-6cc9cb84c5-q69gl
+2026-11-28T22:07:34Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-worker-5f57bdb7c5-b2qwg
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-prq9n" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-p2t8t" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-worker-5f57bdb7c5-8jlbr" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-8q7rc" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:34Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-web-6cc9cb84c5 from 0 to 1
+2026-11-28T22:07:34Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-2p6gw" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:35Z   ReplicaSet      FailedCreate                 Error creating: pods "open-notebook-embedder-7b99c4fbd7-4crtk" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:35Z   Pod             Unhealthy                    Readiness probe failed: Get "http://10.42.0.112:8080/healthz": dial tcp 10.42.0.112:8080: connect: connection refused
+2026-11-28T22:07:40Z   StatefulSet     FailedCreate                 Create Pod open-notebook-database-0 in StatefulSet open-notebook-database failed error: pods "open-notebook-database-0" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=2Gi, limited: limits.memory=2304Mi
+2026-11-28T22:07:40Z   Deployment      ScalingReplicaSet            Scaled down replica set open-notebook-web-6df6b5df59 from 1 to 0
+2026-11-28T22:07:40Z   Pod             Killing                      Stopping container web
+2026-11-28T22:07:40Z   ReplicaSet      SuccessfulDelete             Deleted pod: open-notebook-web-6df6b5df59-rztlm
+2026-11-28T22:08:56Z   ReplicaSet      FailedCreate                 (combined from similar events): Error creating: pods "open-notebook-embedder-7b99c4fbd7-vlh6z" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:08:57Z   StatefulSet     FailedCreate                 Create Pod open-notebook-database-0 in StatefulSet open-notebook-database failed error: pods "open-notebook-database-0" is forbidden: exceeded quota: environment, requested: limits.memory=384Mi, used: limits.memory=1984Mi, limited: limits.memory=2304Mi
+2026-11-28T22:09:09Z   Pod             BackOff                      Back-off restarting failed container migrate in pod open-notebook-worker-5f57bdb7c5-b2qwg_open-notebook-prod(c1cd3f81-6583-406b-8556-8bed7b983460)
+2026-11-28T22:09:29Z   Pod             Unhealthy                    Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-11-28T22:09:30Z   Pod             Unhealthy                    Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-11-28T22:10:18Z   Pod             Created                      Container created
+2026-11-28T22:10:18Z   Pod             Started                      Container started
+2026-11-28T22:10:18Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:18Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-embedder-7b99c4fbd7-8zklv
+2026-11-28T22:10:19Z   StatefulSet     SuccessfulCreate             Create Pod open-notebook-database-0 in StatefulSet open-notebook-database successful
+2026-11-28T22:10:20Z   Pod             Started                      Container started
+2026-11-28T22:10:20Z   Pod             Unhealthy                    Readiness probe failed: 127.0.0.1:5432 - no response
+
+2026-11-28T22:10:20Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-database@sha256:823c6ffbc76bdd8055daefb735345c1f93eea2baae52e0214ea01bc2f48fde17" already present on machine and can be accessed by the pod
+2026-11-28T22:10:20Z   Pod             Created                      Container created
+2026-11-28T22:10:22Z   Pod             BackOff                      Back-off restarting failed container migrate in pod open-notebook-api-6d6d86b4f6-kvq8r_open-notebook-prod(f7493d1b-dc7d-459b-86ef-bf1a5c098c51)
+2026-11-28T22:10:26Z   Pod             Unhealthy                    Startup probe failed: Get "http://10.42.0.114:8001/api/health/live": dial tcp 10.42.0.114:8001: connect: connection refused
+2026-11-28T22:10:26Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:26Z   Pod             Created                      Container created
+2026-11-28T22:10:26Z   Pod             Started                      Container started
+2026-11-28T22:10:28Z   Deployment      ScalingReplicaSet            Scaled down replica set open-notebook-embedder-c95cb6dff from 1 to 0
+2026-11-28T22:10:28Z   ReplicaSet      SuccessfulDelete             Deleted pod: open-notebook-embedder-c95cb6dff-sjqmx
+2026-11-28T22:10:28Z   Pod             Killing                      Stopping container embedder
+2026-11-28T22:10:29Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:29Z   Pod             Created                      Container created
+2026-11-28T22:10:30Z   Pod             Started                      Container started
+2026-11-28T22:10:34Z   Pod             Unhealthy                    Startup probe failed: Get "http://10.42.0.111:8000/api/health/live": dial tcp 10.42.0.111:8000: connect: connection refused
+2026-11-28T22:10:36Z   Deployment      ScalingReplicaSet            Scaled up replica set open-notebook-api-6d6d86b4f6 from 1 to 2
+2026-11-28T22:10:36Z   ReplicaSet      SuccessfulCreate             Created pod: open-notebook-api-6d6d86b4f6-vj58z
+2026-11-28T22:10:36Z   ReplicaSet      SuccessfulDelete             Deleted pod: open-notebook-api-75b789dbb4-46sbp
+2026-11-28T22:10:36Z   Deployment      ScalingReplicaSet            Scaled down replica set open-notebook-api-75b789dbb4 from 2 to 1
+2026-11-28T22:10:36Z   Pod             Killing                      Stopping container api
+2026-11-28T22:10:37Z   Pod             Started                      Container started
+2026-11-28T22:10:37Z   Pod             Created                      Container created
+2026-11-28T22:10:37Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:38Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:38Z   Pod             Created                      Container created
+2026-11-28T22:10:38Z   Pod             Started                      Container started
+2026-11-28T22:10:39Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:39Z   Pod             Created                      Container created
+2026-11-28T22:10:40Z   Pod             Created                      Container created
+2026-11-28T22:10:40Z   Pod             Started                      Container started
+2026-11-28T22:10:40Z   Pod             Pulled                       Container image "ghcr.io/islothi/open-notebook-backend@sha256:af30cbda9f3fe173de59d8dc94a526b49bfa87ef68b5ecfd64e4094d0054b330" already present on machine and can be accessed by the pod
+2026-11-28T22:10:41Z   Pod             Started                      Container started
+2026-11-28T22:10:41Z   Pod             Unhealthy                    Readiness probe failed: dial tcp 10.42.0.113:9100: connect: connection refused
+2026-11-28T22:10:43Z   Pod             Unhealthy                    Startup probe failed: Get "http://10.42.0.116:8000/api/health/live": dial tcp 10.42.0.116:8000: connect: connection refused
+2026-11-28T22:10:45Z   Deployment      ScalingReplicaSet            (combined from similar events): Scaled down replica set open-notebook-api-75b789dbb4 from 1 to 0
+2026-11-28T22:10:45Z   Pod             Killing                      Stopping container api
+2026-11-28T22:10:45Z   ReplicaSet      SuccessfulDelete             Deleted pod: open-notebook-api-75b789dbb4-nxw5z
+2026-11-28T22:10:46Z   Deployment      ScalingReplicaSet            Scaled down replica set open-notebook-worker-64d8448675 from 1 to 0
+2026-11-28T22:10:46Z   Pod             Killing                      Stopping container worker
+2026-11-28T22:10:46Z   ReplicaSet      SuccessfulDelete             Deleted pod: open-notebook-worker-64d8448675-wnmd8
+2026-11-28T22:10:49Z   HelmRelease     UpgradeSucceeded             Helm upgrade succeeded for release open-notebook-prod/open-notebook.v4 with chart open-notebook@0.1.4+83c833e72936
