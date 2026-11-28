@@ -1,0 +1,54 @@
+# Service level indicators, as ratios of good events. Labels come from the pod labels.
+# Prometheus 3 stores bucket bounds as floats: le="30.0", not le="30".
+groups:
+  - name: open-notebook-sli
+    interval: 30s
+    rules:
+      # Availability: requests to the api that failed on the server side. Without any failure there
+      # is no series of failures, so the ratio would be missing instead of zero.
+      - record: sli:api_errors:ratio_rate5m
+        expr: |
+          (
+            sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api", status=~"5.."}[5m]))
+            or 0 * sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[5m]))
+          )
+          / sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[5m]))
+      - record: sli:api_errors:ratio_rate30m
+        expr: |
+          (
+            sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api", status=~"5.."}[30m]))
+            or 0 * sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[30m]))
+          )
+          / sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[30m]))
+      - record: sli:api_errors:ratio_rate1h
+        expr: |
+          (
+            sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api", status=~"5.."}[1h]))
+            or 0 * sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[1h]))
+          )
+          / sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[1h]))
+      - record: sli:api_errors:ratio_rate6h
+        expr: |
+          (
+            sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api", status=~"5.."}[6h]))
+            or 0 * sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[6h]))
+          )
+          / sum by (namespace) (rate(http_requests_total{app_kubernetes_io_component="api"}[6h]))
+
+      # Search latency: searches answered within 500 ms.
+      - record: sli:search_fast:ratio_rate5m
+        expr: |
+          sum by (namespace) (rate(http_request_duration_seconds_bucket{app_kubernetes_io_component="api", route="/api/search", le="0.5"}[5m]))
+          / sum by (namespace) (rate(http_request_duration_seconds_count{app_kubernetes_io_component="api", route="/api/search"}[5m]))
+
+      # Freshness: saved pages that became searchable within 30 seconds.
+      - record: sli:index_fresh:ratio_rate1h
+        expr: |
+          sum by (namespace) (rate(search_index_lag_seconds_bucket{le="30.0"}[1h]))
+          / sum by (namespace) (rate(search_index_lag_seconds_count[1h]))
+
+      # Exports: finished successfully within 60 seconds, out of all finished exports.
+      - record: sli:export_good:ratio_rate1h
+        expr: |
+          sum by (namespace) (rate(export_duration_seconds_bucket{le="60.0"}[1h]))
+          / sum by (namespace) (rate(exports_total[1h]))

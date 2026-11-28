@@ -1,0 +1,121 @@
+# promtool test rules: the alerts fire when they should, and only then.
+rule_files: [recording.yml, alerts.yml]
+evaluation_interval: 30s
+
+tests:
+  - name: a burst of server errors burns the budget fast
+    interval: 30s
+    input_series:
+      # 100 requests per 30 s; from the 10th minute on, 20 % fail.
+      - series: 'http_requests_total{namespace="prod", app_kubernetes_io_component="api", status="200"}'
+        values: "0+100x20 2000+80x100"
+      - series: 'http_requests_total{namespace="prod", app_kubernetes_io_component="api", status="500"}'
+        values: "0+0x20 0+20x100"
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: ApiErrorBudgetBurningFast
+        exp_alerts: []
+      - eval_time: 30m
+        alertname: ApiErrorBudgetBurningFast
+        exp_alerts:
+          - exp_labels: { severity: page, namespace: prod }
+            exp_annotations:
+              summary: "prod: the error budget of 28 days would last less than two days"
+              runbook: docs/runbooks/alerts.md#apierrorbudgetburning
+
+  - name: a healthy service does not alert
+    interval: 30s
+    input_series:
+      - series: 'http_requests_total{namespace="prod", app_kubernetes_io_component="api", status="200"}'
+        values: "0+100x400"
+      - series: 'http_requests_total{namespace="prod", app_kubernetes_io_component="api", status="500"}'
+        values: "0+0x400"
+    alert_rule_test:
+      - eval_time: 3h
+        alertname: ApiErrorBudgetBurningFast
+        exp_alerts: []
+      - eval_time: 3h
+        alertname: ApiErrorBudgetBurningSlowly
+        exp_alerts: []
+
+  - name: a dead job is reported
+    interval: 1m
+    input_series:
+      - series: 'jobs_total{namespace="staging", kind="export_pdf", outcome="dead"}'
+        values: "0 0 0 1 1 1"
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: JobsDead
+        exp_alerts:
+          - exp_labels: { severity: ticket, namespace: staging, kind: export_pdf }
+            exp_annotations:
+              summary: "staging: a export_pdf job was given up"
+              runbook: docs/runbooks/alerts.md#jobsdead
+
+  - name: a component that cannot be scraped for five minutes
+    interval: 1m
+    input_series:
+      - series: 'up{namespace="prod", app_kubernetes_io_component="worker"}'
+        values: "1 1 0 0 0 0 0 0 0"
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: ComponentDown
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: ComponentDown
+        exp_alerts:
+          - exp_labels: { severity: page, namespace: prod, app_kubernetes_io_component: worker }
+            exp_annotations:
+              summary: "prod: worker cannot be scraped"
+              runbook: docs/runbooks/alerts.md#componentdown
+
+  - name: slow searches and old indexing jobs
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_bucket{namespace="prod", app_kubernetes_io_component="api", route="/api/search", le="0.5"}'
+        values: "0+8x30"
+      - series: 'http_request_duration_seconds_count{namespace="prod", app_kubernetes_io_component="api", route="/api/search"}'
+        values: "0+10x30"
+      - series: 'job_queue_oldest_seconds{namespace="prod", kind="index_page", state="queued"}'
+        values: "100 200 400 500 600 700 800 900 1000 1100 1200"
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: SearchSlow
+        exp_alerts:
+          - exp_labels: { severity: ticket, namespace: prod }
+            exp_annotations:
+              summary: "prod: fewer than 95 % of searches answer within 500 ms"
+              runbook: docs/runbooks/alerts.md#searchslow
+      - eval_time: 10m
+        alertname: IndexingBehind
+        exp_alerts:
+          - exp_labels: { severity: ticket, namespace: prod }
+            exp_annotations:
+              summary: "prod: a page has waited more than 5 minutes to be indexed"
+              runbook: docs/runbooks/alerts.md#indexingbehind
+
+  - name: no server error means an error ratio of zero, not a missing value
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{namespace="prod", app_kubernetes_io_component="api", status="200"}'
+        values: "0+60x10"
+    promql_expr_test:
+      - expr: sli:api_errors:ratio_rate5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'sli:api_errors:ratio_rate5m{namespace="prod"}'
+            value: 0
+
+  - name: freshness uses the float form of the bucket bound
+    interval: 1m
+    input_series:
+      - series: 'search_index_lag_seconds_bucket{namespace="prod", le="30.0"}'
+        values: "0+3x70"
+      - series: 'search_index_lag_seconds_count{namespace="prod"}'
+        values: "0+4x70"
+    promql_expr_test:
+      - expr: sli:index_fresh:ratio_rate1h
+        eval_time: 70m
+        exp_samples:
+          - labels: 'sli:index_fresh:ratio_rate1h{namespace="prod"}'
+            value: 0.75

@@ -74,8 +74,7 @@ flowchart LR
   K[worker<br/>index, export, cleanup] -->|jobs, data| P
   K -->|text vectors| E
   PR[Prometheus] -.->|metrics| A & K & E
-  L[Alloy, Loki] -.->|logs| A & K & E
-  G[Grafana] --> PR & L
+  G[Grafana] --> PR
 ```
 
 | Component | Technology | Why |
@@ -124,7 +123,7 @@ A new export or job type is added by registering a handler, without changing the
 |---|---:|
 | k3s control plane, Traefik | 550 |
 | Flux (4 controllers) | 180 |
-| Prometheus, Grafana, Loki, Alloy, kube-state-metrics | 580 |
+| Prometheus, Grafana | 500 (measured: 2.9 GiB for the whole node) |
 | prod: PostgreSQL, api ×2, worker, embedder, web | 835 |
 | staging: the same with api ×1 | 705 |
 | Docker VM baseline | 350 |
@@ -297,7 +296,7 @@ The OpenTofu state is local and gitignored: there is one user, the cluster is di
 ## 13. Observability and SLOs
 
 - **Metrics:** HTTP RED; queue depth, age, duration and outcome; search mode and time per stage; embedder time; export outcome; PostgreSQL connections; `build_info` with version.
-- **Logs:** JSON with uniform fields (`ts, level, service, version, env, request_id, job_id, event`). The `request_id` can be followed from the browser to the background job. Note content and search terms are **not** logged.
+- **Logs:** not aggregated ([ADR 0014](adr/0014-metrics-without-log-aggregation.md)); JSON with uniform fields (`ts, level, service, version, env, request_id, job_id, event`). The `request_id` can be followed from the browser to the background job. Note content and search terms are **not** logged.
 - **Dashboards as code:** service overview, SLO and error budget, job queue.
 - **Alerts:** multi-window error budget burn, queue age, `dead` jobs, stale backup; each with a runbook link and a promtool test. Notifications appear locally on the Prometheus/Grafana UI; there is no external channel.
 

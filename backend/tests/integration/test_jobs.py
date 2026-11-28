@@ -175,8 +175,10 @@ def test_queue_metrics(
 
     depth, age = QueueCollector(engine).collect()
 
-    assert {sample.labels["state"]: sample.value for sample in depth.samples} == {
-        "queued": 1,
-        "running": 1,
+    values = {
+        (sample.labels["kind"], sample.labels["state"]): sample.value for sample in depth.samples
     }
+    assert values[("work", "queued")] == 1
+    assert values[("work", "running")] == 1
+    assert values[("export_pdf", "dead")] == 0
     assert all(sample.value >= 0 for sample in age.samples)

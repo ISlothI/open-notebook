@@ -8,7 +8,10 @@ from prometheus_client.registry import Collector
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from open_notebook.application.jobs import JOB_KINDS
 from open_notebook.domain.exports import ExportState
+
+REPORTED_STATES = ("queued", "running", "dead")
 
 JOBS = Counter("jobs", "Finished job executions", ["kind", "outcome"])
 INDEX_LAG = Histogram(
@@ -59,13 +62,17 @@ class QueueCollector(Collector):
         age = GaugeMetricFamily(
             "job_queue_oldest_seconds", "Age of the oldest job", labels=["kind", "state"]
         )
+        # Every known kind and state is reported, so that an empty queue shows as zero.
+        found = {(kind, state): (0, 0.0) for kind in JOB_KINDS for state in REPORTED_STATES}
         try:
             with self._engine.connect() as connection:
                 for row in connection.execute(QUEUE_STATE):
-                    depth.add_metric([row.kind, row.state], row.jobs)
-                    age.add_metric([row.kind, row.state], float(row.oldest_seconds))
+                    found[(row.kind, row.state)] = (row.jobs, float(row.oldest_seconds))
         except SQLAlchemyError:
             # Missing samples are more honest than zeros during a database outage.
             return
+        for (kind, state), (jobs, oldest_seconds) in found.items():
+            depth.add_metric([kind, state], jobs)
+            age.add_metric([kind, state], oldest_seconds)
         yield depth
         yield age
