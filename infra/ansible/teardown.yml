@@ -1,0 +1,13 @@
+- name: Delete the local cluster
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Find the cluster
+      ansible.builtin.command: k3d cluster list --output json
+      register: clusters
+      changed_when: false
+
+    - name: Delete the cluster
+      ansible.builtin.command: k3d cluster delete {{ cluster_name }}
+      when: cluster_name in (clusters.stdout | from_json | map(attribute='name'))
+      changed_when: true

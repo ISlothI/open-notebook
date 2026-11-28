@@ -9,11 +9,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 # Debian removes superseded package versions, so pinning them would break rebuilds.
 # The base image digest limits the drift. Review this exception by 2027-06-30.
-# zlib1g is upgraded because the base image has a vulnerable version; pip is not needed.
+# Security updates are applied, because fixes appear faster than new base images; pip is not
+# needed at run time.
 # hadolint ignore=DL3008
 RUN apt-get update \
+  && apt-get upgrade --yes \
   && apt-get install --yes --no-install-recommends \
-    fonts-dejavu-core libharfbuzz-subset0 libpango-1.0-0 libpangoft2-1.0-0 zlib1g \
+    fonts-dejavu-core libharfbuzz-subset0 libpango-1.0-0 libpangoft2-1.0-0 \
   && rm -rf /var/lib/apt/lists/* \
   && rm -rf /usr/local/lib/python3.13/site-packages/pip* \
     /usr/local/lib/python3.13/ensurepip /usr/local/bin/pip*

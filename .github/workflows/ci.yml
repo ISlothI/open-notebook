@@ -24,7 +24,7 @@ jobs:
           # The secret and commit gates need the whole history.
           fetch-depth: 0
           persist-credentials: false
-      - run: make check check-chart
+      - run: make check check-chart check-infra
 
   integration:
     name: Integration tests

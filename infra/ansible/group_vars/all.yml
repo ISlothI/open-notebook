@@ -1,0 +1,20 @@
+# The repository as seen by the toolbox and, for Docker volumes, by the host.
+workspace: /workspace
+host_workspace: "{{ lookup('ansible.builtin.env', 'HOST_WORKSPACE') }}"
+local_dir: "{{ workspace }}/.local"
+
+cluster_name: open-notebook
+cluster_image: rancher/k3s:v1.37.2-k3s1@sha256:21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332
+api_port: 6550
+https_port: 8443
+kubeconfig: "{{ local_dir }}/kubeconfig"
+
+# Two environments with all components and the observability stack, with some headroom.
+minimum_memory_gib: 4.5
+minimum_cpus: 2
+
+tls_dir: "{{ local_dir }}/tls"
+tls_hosts:
+  - open-notebook.localhost
+  - staging.open-notebook.localhost
+  - grafana.open-notebook.localhost

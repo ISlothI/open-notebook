@@ -1,0 +1,20 @@
+- name: Read the resources of the Docker engine
+  ansible.builtin.uri:
+    url: http://docker/info
+    unix_socket: /var/run/docker.sock
+    return_content: true
+  register: docker_info
+
+- name: Check that Docker has enough memory and CPUs
+  vars:
+    engine: "{{ docker_info.json }}"
+    memory_gib: "{{ (engine.MemTotal / 1024 ** 3) | round(1) }}"
+  ansible.builtin.assert:
+    that:
+      - memory_gib | float >= minimum_memory_gib
+      - engine.NCPU >= minimum_cpus
+    fail_msg: >-
+      Docker has {{ memory_gib }} GiB memory and {{ engine.NCPU }} CPUs; at least
+      {{ minimum_memory_gib }} GiB and {{ minimum_cpus }} CPUs are needed.
+      Docker Desktop: Settings > Resources.
+    quiet: true

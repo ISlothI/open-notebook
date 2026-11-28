@@ -1,4 +1,4 @@
-import { expect, test } from "./notebook";
+import { expect, Notebook, test } from "./notebook";
 
 test("F1: write, version and restore", async ({ notebook, page }) => {
   await page.goto("/");
@@ -67,19 +67,19 @@ test("renaming in the page renames it in the list", async ({ notebook, page }) =
 test("text typed offline is kept and saved later", async ({ notebook, page, context }) => {
   const item = await notebook.seedPage();
   await notebook.open(item);
-  await context.route("**/api/pages/**", (route) =>
-    route.request().method() === "PUT" ? route.abort() : route.continue(),
-  );
+  // The whole browser is offline, so not even the save attempted while closing can succeed.
+  await context.setOffline(true);
   await notebook.write("Written on a train");
   await page.keyboard.press("ControlOrMeta+s");
   await expect(notebook.status).toHaveText("Offline – kept on this device");
+  await page.close();
+  await context.setOffline(false);
 
-  await page.reload();
-  await expect(page.getByText("Unsaved text from your last visit")).toBeVisible();
-  await expect(notebook.text).toHaveText("Written on a train");
-
-  await context.unrouteAll();
-  await notebook.save();
+  const later = new Notebook(await context.newPage());
+  await later.open(item);
+  await expect(later.page.getByText("Unsaved text from your last visit")).toBeVisible();
+  await expect(later.text).toHaveText("Written on a train");
+  await later.save();
 });
 
 for (const [choice, expected] of [

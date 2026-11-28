@@ -1,0 +1,59 @@
+- name: Create the backup directory
+  ansible.builtin.file:
+    path: "{{ local_dir }}/backups"
+    state: directory
+    # The database user of the backup job differs from the user running the toolbox.
+    mode: "0777"
+
+- name: Describe the cluster
+  ansible.builtin.template:
+    src: k3d.yaml.j2
+    dest: "{{ local_dir }}/k3d.yaml"
+    mode: "0600"
+  register: cluster_description
+
+- name: Find the cluster
+  ansible.builtin.command: k3d cluster list --output json
+  register: clusters
+  changed_when: false
+
+- name: Note what exists
+  ansible.builtin.set_fact:
+    existing: "{{ clusters.stdout | from_json | selectattr('name', 'equalto', cluster_name) | first | default(None) }}"
+
+- name: Refuse to change an existing cluster silently
+  ansible.builtin.assert:
+    that: existing is none or not cluster_description.changed
+    fail_msg: The cluster description changed. Run "make cluster-down" first; backups are kept.
+    quiet: true
+
+- name: Create the cluster
+  ansible.builtin.command: k3d cluster create --config {{ local_dir }}/k3d.yaml --wait --timeout 300s
+  when: existing is none
+  changed_when: true
+
+- name: Start the stopped cluster
+  ansible.builtin.command: k3d cluster start {{ cluster_name }} --wait --timeout 300s
+  when: existing is not none and existing.serversRunning == 0
+  changed_when: true
+
+- name: Read the cluster credentials
+  ansible.builtin.command: k3d kubeconfig get {{ cluster_name }}
+  register: credentials
+  changed_when: false
+
+- name: Store the cluster credentials
+  ansible.builtin.copy:
+    content: "{{ credentials.stdout }}\n"
+    dest: "{{ kubeconfig }}"
+    mode: "0600"
+
+- name: Wait until the node and the ingress controller are ready
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ kubeconfig }} --namespace kube-system rollout status
+    deployment/traefik --timeout 10s
+  register: ingress
+  until: ingress.rc == 0
+  retries: 30
+  delay: 5
+  changed_when: false

@@ -25,3 +25,4 @@ The release workflow builds and scans the images per architecture on native runn
 - Signatures are recorded in the public transparency log, which is acceptable for a public repository.
 - The release depends on the availability of GitHub and Sigstore; running environments do not.
 - The database image is ours as well: the upstream image had 27 fixable HIGH or CRITICAL findings, 26 of them in a helper that is not needed.
+- Six days after the first release, the gate stopped the pipeline because of 59 newly published findings in Debian packages. Since then both own images apply Debian security updates while building; PostgreSQL itself stays at the version of the pinned digest.
