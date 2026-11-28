@@ -1,0 +1,54 @@
+# Every alert links to its section of docs/runbooks/alerts.md.
+groups:
+  - name: open-notebook-alerts
+    rules:
+      # Multi-window burn rates for an availability objective of 99.5 % (error budget 0.5 %).
+      - alert: ApiErrorBudgetBurningFast
+        expr: |
+          sli:api_errors:ratio_rate1h > 14.4 * 0.005
+          and sli:api_errors:ratio_rate5m > 14.4 * 0.005
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.namespace }}: the error budget of 28 days would last less than two days"
+          runbook: docs/runbooks/alerts.md#apierrorbudgetburning
+      - alert: ApiErrorBudgetBurningSlowly
+        expr: |
+          sli:api_errors:ratio_rate6h > 6 * 0.005
+          and sli:api_errors:ratio_rate30m > 6 * 0.005
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.namespace }}: the error budget is being used six times too fast"
+          runbook: docs/runbooks/alerts.md#apierrorbudgetburning
+
+      - alert: SearchSlow
+        expr: sli:search_fast:ratio_rate5m < 0.95
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.namespace }}: fewer than 95 % of searches answer within 500 ms"
+          runbook: docs/runbooks/alerts.md#searchslow
+
+      - alert: IndexingBehind
+        expr: max by (namespace) (job_queue_oldest_seconds{kind="index_page", state="queued"}) > 300
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.namespace }}: a page has waited more than 5 minutes to be indexed"
+          runbook: docs/runbooks/alerts.md#indexingbehind
+
+      - alert: JobsDead
+        expr: sum by (namespace, kind) (increase(jobs_total{outcome="dead"}[15m])) > 0
+        labels: { severity: ticket }
+        annotations:
+          summary: "{{ $labels.namespace }}: a {{ $labels.kind }} job was given up"
+          runbook: docs/runbooks/alerts.md#jobsdead
+
+      - alert: ComponentDown
+        expr: up{app_kubernetes_io_component=~"api|worker|embedder"} == 0
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.namespace }}: {{ $labels.app_kubernetes_io_component }} cannot be scraped"
+          runbook: docs/runbooks/alerts.md#componentdown

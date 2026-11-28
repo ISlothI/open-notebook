@@ -37,7 +37,7 @@ toolbox-ops: ## Build the toolbox image with the release and deployment tools
 	@docker build --quiet --target ops --tag open-notebook-toolbox:ops tools/toolbox > /dev/null
 
 .PHONY: check
-check: secrets commits lint test-gates check-backend check-web check-api-types ## Run every check that needs no running service
+check: secrets commits lint test-gates check-backend check-web check-api-types check-observability ## Run every check that needs no running service
 
 .PHONY: secrets
 secrets: toolbox ## Scan the history and pending changes for secrets
@@ -65,6 +65,14 @@ check-backend: ## Format, lint, type check and unit test the backend
 	@docker build --quiet --target dev --tag open-notebook-backend:dev backend
 	@$(RUN_OFFLINE) --env RUFF_NO_CACHE=true --env MYPY_CACHE_DIR=/tmp/mypy open-notebook-backend:dev \
 		sh -c "ruff format --check . && ruff check . && mypy && pytest -q -p no:cacheprovider tests/unit"
+
+.PHONY: check-observability
+check-observability: ## Validate the alerting rules and run their unit tests
+	@tools/checks/observability.sh
+
+.PHONY: grafana-password
+grafana-password: toolbox-ops ## Print the generated Grafana password (user: admin)
+	@$(OPS) kubectl -n monitoring get secret grafana-admin -o jsonpath='{.data.admin-password}' | base64 -d; echo
 
 .PHONY: check-chart
 check-chart: toolbox-ops ## Validate the Helm chart
