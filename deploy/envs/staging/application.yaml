@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: open-notebook
+spec:
+  interval: 10m
+  releaseName: open-notebook
+  chartRef:
+    kind: OCIRepository
+    name: open-notebook
+  # Pods must become ready within this time, otherwise the release counts as failed.
+  timeout: 5m
+  install:
+    remediation:
+      retries: 2
+  upgrade:
+    # A failed upgrade is rolled back to the previous release automatically.
+    remediation:
+      retries: 0
+      strategy: rollback
+  # Manual changes in the cluster are reverted to what Git describes.
+  driftDetection:
+    mode: enabled
+  values:
+    environment: staging
+    host: staging.open-notebook.localhost
+    api:
+      replicas: 1
