@@ -15,9 +15,14 @@ RUN_OFFLINE = docker run --rm --network none --cap-drop ALL --security-opt no-ne
 
 IMAGES := backend web database
 APP_VERSION ?= dev
+ENV ?= staging
 SCAN = docker run --rm --interactive --cap-drop ALL --security-opt no-new-privileges \
 	--user "$$(id -u):$$(id -g)" --volume "$(CURDIR):/workspace" \
 	--volume "$(CURDIR)/.local/trivy:/cache" open-notebook-toolbox:ops tools/checks/scan-image.sh
+
+OPS = tools/dev/ops.sh
+TOFU = $(OPS) tofu -chdir=infra/tofu
+ANSIBLE = $(OPS) sh -c 'cd infra/ansible && ansible-playbook "$$@"' ansible-playbook
 
 .PHONY: help
 help: ## Show the available targets
@@ -25,11 +30,11 @@ help: ## Show the available targets
 
 .PHONY: toolbox
 toolbox: ## Build the toolbox image with the pinned tools
-	@docker build $(TOOLBOX_BUILD_FLAGS) --target lint --tag $(TOOLBOX_IMAGE) tools/toolbox
+	@docker build $(TOOLBOX_BUILD_FLAGS) --target lint --tag $(TOOLBOX_IMAGE) tools/toolbox > /dev/null
 
 .PHONY: toolbox-ops
 toolbox-ops: ## Build the toolbox image with the release and deployment tools
-	@docker build --quiet --target ops --tag open-notebook-toolbox:ops tools/toolbox
+	@docker build --quiet --target ops --tag open-notebook-toolbox:ops tools/toolbox > /dev/null
 
 .PHONY: check
 check: secrets commits lint test-gates check-backend check-web check-api-types ## Run every check that needs no running service
@@ -129,3 +134,40 @@ check-api-types: check-backend check-web ## Verify that the generated types are 
 .PHONY: lock-backend
 lock-backend: ## Update the Python lockfile after changing the dependencies
 	@tools/dev/uv-lock.sh
+
+.PHONY: check-infra
+check-infra: toolbox-ops ## Validate the OpenTofu and Ansible code without a cluster
+	@mkdir -p .local/tofu/plugins
+	@$(OPS) tools/checks/infra.sh
+
+.PHONY: cluster
+cluster: toolbox-ops ## Create or update the local Kubernetes cluster and its base
+	@$(ANSIBLE) cluster.yml
+	@mkdir -p .local/tofu/plugins
+	@$(TOFU) init -input=false -lockfile=readonly > /dev/null
+	@$(TOFU) apply -input=false -auto-approve
+
+.PHONY: cluster-check
+cluster-check: toolbox-ops ## Prove that the cluster matches its code: nothing left to change
+	@tools/checks/idempotence.sh
+
+.PHONY: cluster-down
+cluster-down: toolbox-ops ## Delete the local cluster; backups and certificates are kept
+	@$(ANSIBLE) teardown.yml
+	@rm -f .local/tofu/terraform.tfstate .local/tofu/terraform.tfstate.backup
+
+.PHONY: kubectl
+kubectl: toolbox-ops ## Run kubectl against the local cluster, e.g. make kubectl ARGS="get pods -A"
+	@$(OPS) kubectl $(ARGS)
+
+.PHONY: deploy-local
+deploy-local: toolbox-ops ## Deploy the locally built images, e.g. make scan deploy-local ENV=staging
+	@tools/dev/deploy-local.sh $(ENV)
+
+.PHONY: smoke-cluster
+smoke-cluster: ## Check an environment of the cluster from outside, e.g. make smoke-cluster ENV=staging
+	@tools/dev/smoke-cluster.sh $(ENV)
+
+.PHONY: e2e-cluster
+e2e-cluster: ## Run the browser tests against an environment of the cluster, e.g. ENV=staging
+	@tools/dev/e2e-cluster.sh $(ENV)
