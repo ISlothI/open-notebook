@@ -34,14 +34,15 @@ variable "preview_environment" {
 }
 
 variable "environments" {
-  # Limits of all pods plus the extra pods of a release: api and web are updated by adding pods.
+  # Limits of all pods plus the extra pods of every deployment during a release. Earlier releases,
+  # which may be rollback targets, add a pod for each deployment; a tighter quota deadlocked prod.
   description = "Isolated environments of the application, one namespace each."
   type = map(object({
     memory_limit = string
     cpu_limit    = string
   }))
   default = {
-    staging = { memory_limit = "2Gi", cpu_limit = "4" }
-    prod    = { memory_limit = "2304Mi", cpu_limit = "6" }
+    staging = { memory_limit = "2560Mi", cpu_limit = "6" }
+    prod    = { memory_limit = "2816Mi", cpu_limit = "8" }
   }
 }
