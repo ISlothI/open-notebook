@@ -27,6 +27,12 @@ variable "secret_revision" {
   default     = 2
 }
 
+variable "preview_environment" {
+  description = "Adds an environment for testing unreleased images; used by the clean-room workflow."
+  type        = bool
+  default     = false
+}
+
 variable "environments" {
   # Limits of all pods plus one extra pod of the largest kind, which a rolling update needs.
   description = "Isolated environments of the application, one namespace each."

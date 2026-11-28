@@ -12,6 +12,9 @@ resource "helm_release" "flux" {
     imageAutomationController = { create = false }
     imageReflectionController = { create = false }
     notificationController    = { create = false }
+    # Signature verification caches the Sigstore trust root in the home directory, which the
+    # chart leaves on the read-only root file system.
+    sourceController = { extraEnv = [{ name = "HOME", value = "/tmp" }] }
   })]
 }
 

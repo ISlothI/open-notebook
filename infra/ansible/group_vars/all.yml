@@ -17,4 +17,5 @@ tls_dir: "{{ local_dir }}/tls"
 tls_hosts:
   - open-notebook.localhost
   - staging.open-notebook.localhost
+  - preview.open-notebook.localhost
   - grafana.open-notebook.localhost
