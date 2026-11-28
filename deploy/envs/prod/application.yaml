@@ -14,10 +14,12 @@ spec:
     remediation:
       retries: 2
   upgrade:
-    # A failed upgrade is rolled back to the previous release automatically.
+    # A failed upgrade is rolled back to the previous release, tried once more, and rolled back
+    # again if it fails again. With zero retries Flux would not roll back at all.
     remediation:
-      retries: 0
+      retries: 1
       strategy: rollback
+      remediateLastFailure: true
   # Manual changes in the cluster are reverted to what Git describes.
   driftDetection:
     mode: enabled

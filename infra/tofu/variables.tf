@@ -34,7 +34,7 @@ variable "preview_environment" {
 }
 
 variable "environments" {
-  # Limits of all pods plus one extra pod of the largest kind, which a rolling update needs.
+  # Limits of all pods plus the extra pods of a release: api and web are updated by adding pods.
   description = "Isolated environments of the application, one namespace each."
   type = map(object({
     memory_limit = string
