@@ -17,7 +17,7 @@ RUN bash /build/install-tools.sh /build/tools.lock "${TARGETARCH}" /opt/tools \
 
 FROM fetch AS fetch-ops
 RUN bash /build/install-tools.sh /build/tools.lock "${TARGETARCH}" /opt/tools \
-  cosign helm kubeconform syft trivy
+  cosign flux helm k3d kubeconform kubectl syft tofu trivy
 
 FROM ${BASE_IMAGE} AS lint
 # Same exception as above. Review by 2027-06-30.
@@ -33,6 +33,19 @@ USER 65532:65532
 CMD ["bash"]
 
 FROM lint AS ops
+USER 0:0
+# Python runs Ansible, openssl creates the local certificates. Same exception as above.
+# hadolint ignore=DL3008
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends openssl python3 python3-venv \
+  && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt /build/requirements.txt
+RUN python3 -m venv /opt/ansible \
+  && /opt/ansible/bin/pip install --no-cache-dir --require-hashes -r /build/requirements.txt
+ENV PATH=/opt/ansible/bin:$PATH \
+    ANSIBLE_LOCAL_TEMP=/tmp/ansible \
+    ANSIBLE_HOME=/tmp/ansible
+USER 65532:65532
 COPY --from=fetch-ops /opt/tools/ /usr/local/bin/
 # Root certificates for the tools that talk to registries.
 COPY --from=fetch /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
