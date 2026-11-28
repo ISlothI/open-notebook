@@ -91,3 +91,13 @@ Assistant: Claude Code (Claude Opus 5.5). Human reviews are recorded only if the
 | Human decision | None needed. The planned manual step for package visibility turned out to be unnecessary |
 | Verification | Signatures and attestations verified in CI and independently on the local machine, negative checks with an unsigned artifact and a wrong signer ([evidence](../evidence/phase-06-supply-chain.md)) |
 | AI mistakes found | The first images contained 34 fixable findings that nobody had looked for before this phase. Dependabot was first configured without limits and proposed two incompatible upgrades, which CI rejected |
+
+## 2026-11-28 – Phase 7, Kubernetes
+
+| | |
+|---|---|
+| Task | Local cluster, cluster base, deployment of the chart, clean room |
+| AI proposal | Ansible for host and cluster, OpenTofu with write-only secrets for the base, a clean-room workflow that rebuilds everything on an empty runner |
+| Human decision | The student raised the memory of Docker Desktop to 5 GB |
+| Verification | Second run without changes, secrets absent from the state, network paths probed, browser tests in the cluster, rotation runbook exercised ([evidence](../evidence/phase-07-kubernetes.md)) |
+| AI mistakes found | The first resource limits did not fit the quota; the quota did not allow a rolling update. Twice, commands were chained so that commits ran after a failed check; the unpushed commits were undone and redone. A browser test relied on an interception that is not reliable during page unload |
