@@ -6,9 +6,10 @@ app.kubernetes.io/component: {{ .component }}
 
 {{- define "open-notebook.labels" -}}
 {{ include "open-notebook.selector" . }}
-app.kubernetes.io/version: {{ .root.Chart.AppVersion | quote }}
+app.kubernetes.io/version: {{ .root.Chart.AppVersion | replace "+" "_" | trunc 63 | quote }}
 app.kubernetes.io/managed-by: {{ .root.Release.Service }}
-helm.sh/chart: {{ .root.Chart.Name }}-{{ .root.Chart.Version }}
+{{- /* Flux adds "+<digest>" to the version of an OCI chart, which a label may not contain. */}}
+helm.sh/chart: {{ printf "%s-%s" .root.Chart.Name .root.Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{- define "open-notebook.podSecurity" -}}
