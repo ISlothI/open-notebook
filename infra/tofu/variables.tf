@@ -10,6 +10,17 @@ variable "tls_dir" {
   default     = "../../.local/tls"
 }
 
+variable "git_url" {
+  description = "Repository that holds the desired state; public, so Flux needs no credential."
+  type        = string
+  default     = "https://github.com/ISlothI/open-notebook"
+}
+
+variable "git_branch" {
+  type    = string
+  default = "main"
+}
+
 variable "secret_revision" {
   description = "Raise it to generate and write new passwords (see the rotation runbook)."
   type        = number

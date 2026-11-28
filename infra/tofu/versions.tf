@@ -2,6 +2,10 @@ terraform {
   required_version = ">= 1.13.0"
 
   required_providers {
+    helm = {
+      source  = "hashicorp/helm"
+      version = "3.3.0"
+    }
     kubernetes = {
       source  = "hashicorp/kubernetes"
       version = "3.6.0"
@@ -20,4 +24,10 @@ terraform {
 
 provider "kubernetes" {
   config_path = var.kubeconfig
+}
+
+provider "helm" {
+  kubernetes = {
+    config_path = var.kubeconfig
+  }
 }
