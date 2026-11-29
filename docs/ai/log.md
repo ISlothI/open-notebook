@@ -111,3 +111,13 @@ Assistant: Claude Code (Claude Opus 5.5). Human reviews are recorded only if the
 | Human decision | After several hours the student questioned the depth of the exercises; the remaining phases were reduced to what the requirements need, with one pull request per phase |
 | Verification | Real releases, promotion, rollback, drift and signature experiments ([evidence](../evidence/phase-08-gitops.md)) |
 | AI mistakes found | Four defects of the deployment configuration surfaced only with real releases (label, quota deadlock, rollback setting, strategy change); one of them caused a three-minute prod outage during the rollback exercise. The AI first tried to push a work-in-progress commit with `--no-verify`; the permission system refused it, and the commit was made properly |
+
+## 2026-11-29 – Phase 9, observability
+
+| | |
+|---|---|
+| Task | Metrics, SLOs, alerts, dashboard |
+| AI proposal | Prometheus and Grafana only, logs without aggregation; promtool tests for every alert |
+| Human decision | The student had asked to reduce the scope; Loki was dropped |
+| Verification | promtool tests, live traffic, screenshot of the dashboard inspected, one request followed through the logs ([evidence](../evidence/phase-09-observability.md)) |
+| AI mistakes found | The first dashboard showed "No data": the error ratio was missing without errors, bucket bounds were written as `le="30"` instead of `le="30.0"`, and empty queues produced no metric. The first Grafana memory limit was too low. Heavy browser tests overloaded the local machine |
