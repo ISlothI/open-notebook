@@ -11,10 +11,6 @@ kubeAPI:
 ports:
   - port: 127.0.0.1:{{ https_port }}:443
     nodeFilters: [loadbalancer]
-volumes:
-  # Backups live outside the cluster, so that they survive its deletion.
-  - volume: {{ host_workspace }}/.local/backups:/backups
-    nodeFilters: ["server:0"]
 options:
   k3s:
     extraArgs:

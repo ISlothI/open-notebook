@@ -1,10 +1,3 @@
-- name: Create the backup directory
-  ansible.builtin.file:
-    path: "{{ local_dir }}/backups"
-    state: directory
-    # The database user of the backup job differs from the user running the toolbox.
-    mode: "0777"
-
 - name: Describe the cluster
   ansible.builtin.template:
     src: k3d.yaml.j2

@@ -16,6 +16,8 @@ RUN_OFFLINE = docker run --rm --network none --cap-drop ALL --security-opt no-ne
 IMAGES := backend web database
 APP_VERSION ?= dev
 ENV ?= staging
+# Backups concern prod unless an environment is named: make backup ENV=staging
+BACKUP_ENV = $(if $(filter command line,$(origin ENV)),$(ENV),prod)
 SCAN = docker run --rm --interactive --cap-drop ALL --security-opt no-new-privileges \
 	--user "$$(id -u):$$(id -g)" --volume "$(CURDIR):/workspace" \
 	--volume "$(CURDIR)/.local/trivy:/cache" open-notebook-toolbox:ops tools/checks/scan-image.sh
@@ -167,6 +169,22 @@ cluster-down: toolbox-ops ## Delete the local cluster; backups and certificates 
 .PHONY: kubectl
 kubectl: toolbox-ops ## Run kubectl against the local cluster, e.g. make kubectl ARGS="get pods -A"
 	@$(OPS) kubectl $(ARGS)
+
+.PHONY: backup
+backup: toolbox-ops ## Back up the prod database to .local/backups (ENV=staging for staging)
+	@$(ANSIBLE) backup.yml --extra-vars environment_name=$(BACKUP_ENV)
+
+.PHONY: restore
+restore: toolbox-ops ## Restore the newest backup into prod (ENV=staging for staging)
+	@$(ANSIBLE) restore.yml --extra-vars environment_name=$(BACKUP_ENV)
+
+.PHONY: drill
+drill: toolbox-ops ## Disaster recovery exercise: lose the cluster, rebuild it, restore prod
+	@tools/dev/drill.sh
+
+.PHONY: load
+load: ## Load test with the objectives as thresholds, e.g. make load ENV=staging
+	@tools/dev/load.sh $(ENV)
 
 .PHONY: promote
 promote: toolbox-ops ## Propose the version running on staging for prod, as a pull request
