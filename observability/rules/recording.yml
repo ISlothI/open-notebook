@@ -49,6 +49,10 @@ groups:
 
       # Exports: finished successfully within 60 seconds, out of all finished exports.
       - record: sli:export_good:ratio_rate1h
+        # Clamped, because the histogram and the counter are extrapolated separately.
         expr: |
-          sum by (namespace) (rate(export_duration_seconds_bucket{le="60.0"}[1h]))
-          / sum by (namespace) (rate(exports_total[1h]))
+          clamp_max(
+            sum by (namespace) (rate(export_duration_seconds_bucket{le="60.0"}[1h]))
+            / sum by (namespace) (rate(exports_total[1h])),
+            1
+          )

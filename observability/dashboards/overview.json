@@ -299,7 +299,8 @@
             "stacking": {
               "mode": "none"
             }
-          }
+          },
+          "min": 0
         },
         "overrides": []
       },
@@ -339,7 +340,7 @@
       "id": 6,
       "type": "stat",
       "title": "Exports good (SLO 98 %)",
-      "description": "Exports finished successfully within 60 s, out of all finished exports.",
+      "description": "Exports finished successfully within 60 s, out of all finished exports. Clamped at 100 %, because the two counters are extrapolated separately.",
       "gridPos": {
         "x": 12,
         "y": 5,
@@ -386,7 +387,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(export_duration_seconds_bucket{namespace=\"$environment\", le=\"60.0\"}[$__range])) / sum(increase(exports_total{namespace=\"$environment\"}[$__range]))",
+          "expr": "clamp_max(sum(increase(export_duration_seconds_bucket{namespace=\"$environment\", le=\"60.0\"}[$__range])) / sum(increase(exports_total{namespace=\"$environment\"}[$__range])), 1)",
           "instant": true
         }
       ]
