@@ -16,13 +16,13 @@ dependencies = [
   "sentencepiece>=0.2.3,<0.3",
   "sqlalchemy>=2.1,<2.2",
   "structlog>=26.1,<27",
-  "uvicorn>=0.54,<0.55",
+  "uvicorn>=0.55.0,<0.56",
   "weasyprint>=70,<71",
 ]
 
 [dependency-groups]
 dev = [
-  "pypdf>=7.1,<8",
+  "pypdf>=7.2.0,<8",
   "mypy>=2.4,<3",
   "pytest>=9.2,<10",
   "pytest-cov>=7",
@@ -36,7 +36,7 @@ open-notebook-reindex = "open_notebook.entrypoints.reindex:main"
 open-notebook-worker = "open_notebook.entrypoints.worker.main:main"
 
 [build-system]
-requires = ["uv_build>=0.13.9,<0.14"]
+requires = ["uv_build>=0.13.10,<0.14"]
 build-backend = "uv_build"
 
 [tool.ruff]
