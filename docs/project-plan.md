@@ -346,7 +346,7 @@ Status: ☐ planned · ◐ in progress · ☑ verified
 | 8 | GitOps | Flux, staging/prod, promotion, rollback | faulty release rolls back automatically; `git revert` exercised | ☑ [evidence](evidence/phase-08-gitops.md) |
 | 9 | Observability | metrics, logs, dashboards, SLOs, alerts | promtool green; one request can be traced through the logs | ☑ [evidence](evidence/phase-09-observability.md) |
 | 10 | Reliability | load, failure exercises, DR, incident review | measured RTO/RPO; k6 report; R1, R2, R4 evidence | ☑ [evidence](evidence/phase-10-reliability.md) |
-| 11 | Closing | README, evidence index, AI summary, clean-environment trial | the README steps work literally from a fresh clone | ☐ |
+| 11 | Closing | README, evidence index, AI summary, clean-environment trial | the README steps work literally from a fresh clone | ☑ [evidence](evidence/README.md) |
 
 Metrics and structured logs are part of the code from phase 1; phase 9 adds their collection and interpretation. The order ensures that every phase ends in a working state.
 
@@ -354,7 +354,7 @@ Metrics and structured logs are part of the code from phase 1; phase 9 adds thei
 
 | Area | Points | Where it is met | Evidence |
 |---|---:|---|---|
-| G1 System and architecture | 5 | sections 3–6 | `docs/architecture.md`, ADRs, F and R flows |
+| G1 System and architecture | 5 | sections 3–6 | sections 3–6 of this plan, ADRs, F and R flows |
 | G2 Local environment, repository | 5 | section 8 | `clean-room` run, README |
 | G3 Tests, CI | 9 | section 9 | CI runs, coverage, deliberately red run |
 | G4 Artifacts, security, SBOM, secrets | 7 | section 10 | signature verification, SBOM, gitleaks, negative test |
