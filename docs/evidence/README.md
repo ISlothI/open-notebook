@@ -19,7 +19,7 @@ Where each grading area is proven. Every file states its date, commit and the co
 
 | Condition | Evidence |
 |---|---|
-| Reproducible in a clean environment | `clean-room` workflow on every pull request touching the system, e.g. [run of PR #27](https://github.com/ISlothI/open-notebook/pulls?q=is%3Apr+27); clean clone in [phase 0](phase-00-foundation.md) |
+| Reproducible in a clean environment | `clean-room` workflow on every pull request touching the system, see [its runs](https://github.com/ISlothI/open-notebook/actions/workflows/clean-room.yml); clean clone in [phase 0](phase-00-foundation.md) |
 | No real credential | gitleaks on the full history in every CI run; secrets generated per cluster ([phase 7](phase-07-kubernetes.md)) |
 | A user flow verified automatically | browser tests F1–F4 and R3 in CI ([phase 3](phase-03-user-interface.md)) |
 
