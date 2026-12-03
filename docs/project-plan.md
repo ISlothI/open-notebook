@@ -345,7 +345,7 @@ Status: ☐ planned · ◐ in progress · ☑ verified
 | 7 | Kubernetes | charts, k3d, Ansible, OpenTofu, NetworkPolicy | `make cluster` works from scratch; second run makes no changes | ☑ [evidence](evidence/phase-07-kubernetes.md) |
 | 8 | GitOps | Flux, staging/prod, promotion, rollback | faulty release rolls back automatically; `git revert` exercised | ☑ [evidence](evidence/phase-08-gitops.md) |
 | 9 | Observability | metrics, logs, dashboards, SLOs, alerts | promtool green; one request can be traced through the logs | ☑ [evidence](evidence/phase-09-observability.md) |
-| 10 | Reliability | load, failure exercises, DR, incident review | measured RTO/RPO; k6 report; R1, R2, R4 evidence | ☐ |
+| 10 | Reliability | load, failure exercises, DR, incident review | measured RTO/RPO; k6 report; R1, R2, R4 evidence | ☑ [evidence](evidence/phase-10-reliability.md) |
 | 11 | Closing | README, evidence index, AI summary, clean-environment trial | the README steps work literally from a fresh clone | ☐ |
 
 Metrics and structured logs are part of the code from phase 1; phase 9 adds their collection and interpretation. The order ensures that every phase ends in a working state.

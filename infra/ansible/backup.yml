@@ -1,0 +1,47 @@
+- name: Back up the database of an environment to the host
+  hosts: localhost
+  gather_facts: false
+  vars:
+    environment_name: prod
+    keep: 24
+    namespace: open-notebook-{{ environment_name }}
+    backup_dir: "{{ local_dir }}/backups/{{ environment_name }}"
+  tasks:
+    - name: Create the backup directory
+      ansible.builtin.file:
+        path: "{{ backup_dir }}"
+        state: directory
+        mode: "0700"
+
+    - name: Note the time of the backup
+      ansible.builtin.set_fact:
+        backup_file: "{{ backup_dir }}/{{ now(utc=true, fmt='%Y%m%dT%H%M%SZ') }}.dump"
+
+    # The backup is stored outside the cluster, so that it survives the loss of the cluster.
+    - name: Dump the database
+      ansible.builtin.shell:
+        cmd: >-
+          set -o pipefail &&
+          kubectl --kubeconfig {{ kubeconfig }} --namespace {{ namespace }}
+          exec statefulset/open-notebook-database --
+          pg_dump --format custom --username open_notebook open_notebook > {{ backup_file }}.partial
+          && mv {{ backup_file }}.partial {{ backup_file }}
+          && sha256sum {{ backup_file }} > {{ backup_file }}.sha256
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Find older backups
+      ansible.builtin.find:
+        paths: "{{ backup_dir }}"
+        patterns: "*.dump"
+      register: backups
+
+    - name: Keep only the newest backups and their checksums
+      ansible.builtin.file:
+        path: "{{ item.0.path }}{{ item.1 }}"
+        state: absent
+      loop: "{{ (backups.files | sort(attribute='mtime', reverse=true))[keep:] | product(['', '.sha256']) }}"
+
+    - name: Report the backup
+      ansible.builtin.debug:
+        msg: "{{ backup_file }}"

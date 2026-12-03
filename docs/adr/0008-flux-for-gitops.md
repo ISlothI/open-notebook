@@ -37,3 +37,4 @@ Promotion starts on the development machine, because only it can see the local c
 - A version change is a one-line commit that can be reverted.
 - The community chart pins Flux images by tag, not by digest.
 - The release workflow pushes to `main` with its own token; such pushes start no workflow, so the commit is not checked by CI, but it changes only one version line.
+- A rollback installs an older release with its own resource needs; the quotas leave room for the extra pods of every deployment, after a rollback once caused an outage ([incident review](../incidents/2026-11-28-prod-unavailable-during-rollback.md)).

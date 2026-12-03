@@ -121,3 +121,13 @@ Assistant: Claude Code (Claude Opus 5.5). Human reviews are recorded only if the
 | Human decision | The student had asked to reduce the scope; Loki was dropped |
 | Verification | promtool tests, live traffic, screenshot of the dashboard inspected, one request followed through the logs ([evidence](../evidence/phase-09-observability.md)) |
 | AI mistakes found | The first dashboard showed "No data": the error ratio was missing without errors, bucket bounds were written as `le="30"` instead of `le="30.0"`, and empty queues produced no metric. The first Grafana memory limit was too low. Heavy browser tests overloaded the local machine |
+
+## 2026-11-29 – Phase 10, reliability
+
+| | |
+|---|---|
+| Task | Load test, backup, restore, disaster recovery, incident review |
+| AI proposal | Backups streamed out of the cluster by Ansible; one drill script measuring recovery |
+| Human decision | The student restarted Docker Desktop twice and objected again to the length and complexity of the work; the AI stopped repeating exercises |
+| Verification | k6 with the objectives as thresholds, row counts and page content before and after the drill ([evidence](../evidence/phase-10-reliability.md)) |
+| AI mistakes found | Two broken load scripts before a valid run; a drill script that did not wait for Flux; an unnecessary second drill; a Grafana timeout first blamed on memory in phase 9 |

@@ -84,6 +84,8 @@ resource "helm_release" "grafana" {
   repository = "https://grafana-community.github.io/helm-charts"
   chart      = "grafana"
   version    = "14.6.1"
+  # On a fresh cluster the first start takes longer than the default five minutes.
+  timeout = 900
 
   values = [yamlencode({
     admin = { existingSecret = kubernetes_secret_v1.grafana.metadata[0].name }
