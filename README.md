@@ -2,7 +2,9 @@
 
 A structured, Markdown-based note-taking application with page versions, trash, hybrid search and PDF export, built together with a reproducible development and operations process.
 
-> **Status:** under development, see the [project plan](docs/project-plan.md). This README describes only what already works: accounts, the library, the page editor, versions, trash, search and PDF export.
+> **Status:** complete. Every phase of the [project plan](docs/project-plan.md) is verified; the [evidence index](docs/evidence/README.md) maps the grading areas to their proof.
+
+Features: accounts, folders, notebooks, sections and Markdown pages, a version for every save with restore, trash, hybrid search by words and meaning, PDF export with table of contents.
 
 ## Prerequisites
 
@@ -54,6 +56,16 @@ make smoke-cluster ENV=staging
 
 Staging is at <https://staging.open-notebook.localhost:8443>, prod at <https://open-notebook.localhost:8443>. The certificates come from a local authority in `.local/tls/ca.crt`, which browsers do not trust by default. `make cluster-check` proves that the cluster matches its code, `make promote` proposes the version of staging for prod, and `make cluster-down` deletes the cluster.
 
+| Command | Purpose |
+|---|---|
+| `make grafana-password` | password of the dashboard at <https://grafana.open-notebook.localhost:8443> (user `admin`) |
+| `make backup` / `make restore` | back up prod to `.local/backups`, restore the newest backup |
+| `make drill` | disaster recovery exercise: delete the cluster, rebuild it, restore prod |
+| `make load ENV=staging` | load test with the service level objectives as thresholds |
+| `make check-observability` | alert rules and their unit tests |
+
+On an 8 GB machine run the full browser tests only against Compose (`make e2e`); against the cluster they run in the `clean-room` workflow.
+
 ## Repository
 
 | Path | Content |
@@ -63,5 +75,9 @@ Staging is at <https://staging.open-notebook.localhost:8443>, prod at <https://o
 | [compose/](compose/) | local environments and reverse proxy |
 | [.github/workflows/](.github/workflows/) | continuous integration |
 | [CLAUDE.md](CLAUDE.md) | requirements and working rules, also the instructions of the AI assistant |
-| [docs/](docs/) | plan, [decisions](docs/adr/README.md), [security](docs/security.md), [AI log](docs/ai/log.md), [evidence](docs/evidence/) |
+| [deploy/](deploy/) | Helm chart and the desired state of staging and prod |
+| [infra/](infra/) | Ansible (host, cluster, backup) and OpenTofu (cluster base, Flux, monitoring) |
+| [observability/](observability/) | SLO rules, alerts and their tests, dashboard |
+| [load/](load/) | load test |
+| [docs/](docs/) | [plan](docs/project-plan.md), [decisions](docs/adr/README.md), [SLOs](docs/slo.md), [security](docs/security.md), [runbooks](docs/runbooks/), [incident review](docs/incidents/), [evidence](docs/evidence/README.md), [AI usage](docs/ai/summary.md) |
 | [tools/](tools/) | toolbox image, checks and their tests |
