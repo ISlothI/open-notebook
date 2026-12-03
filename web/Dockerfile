@@ -22,8 +22,11 @@ USER 1001:1001
 CMD ["npm", "run", "e2e"]
 
 FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS runtime
+# Security updates are applied, because fixes appear faster than new base images; Alpine
+# removes superseded package versions, so they are not pinned. Review by 2027-06-30.
 # The low-port capability is not needed, and it prevents starting without capabilities.
-RUN setcap -r /usr/bin/caddy
+# hadolint ignore=DL3017,DL3018
+RUN apk upgrade --no-cache && setcap -r /usr/bin/caddy
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=builder /tmp/dist /srv
 USER 65532:65532
