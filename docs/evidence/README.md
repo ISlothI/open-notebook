@@ -25,4 +25,4 @@ Where each grading area is proven. Every file states its date, commit and the co
 
 ## State at hand-in
 
-Staging and prod run release 0.1.10. Prod was promoted through [#33](https://github.com/ISlothI/open-notebook/pull/33); the [GitHub release v0.1.10](https://github.com/ISlothI/open-notebook/releases/tag/v0.1.10) was created by the `publish-release` workflow, and the data restored in the recovery exercise was still present after the upgrade.
+Prod runs release 0.1.10; staging receives every later release automatically (0.1.13 at hand-in, after dependency updates). Prod was promoted through [#33](https://github.com/ISlothI/open-notebook/pull/33); the [GitHub release v0.1.10](https://github.com/ISlothI/open-notebook/releases/tag/v0.1.10) was created by the `publish-release` workflow, and the data restored in the recovery exercise was still present after the upgrade.
