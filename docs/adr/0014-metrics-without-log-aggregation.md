@@ -14,7 +14,7 @@ The system needs metrics, an SLO dashboard and alerts, and diagnosable logs. The
 - Logs stay in the pods: every process writes JSON with service, environment, version and `request_id`, which also travels with background jobs. They are read with `kubectl logs` and `jq`.
 - Alerts are visible in Prometheus; there is no Alertmanager, because there is nobody to notify.
 
-The plan had Loki and Alloy as well. They were dropped after the student asked for the simplest implementation and measurements showed the memory limit.
+The plan had Loki and Alloy as well. They were dropped in line with the priority of the simplest sufficient implementation, after measurements showed the memory limit.
 
 ## Alternatives
 

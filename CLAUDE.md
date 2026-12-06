@@ -36,7 +36,7 @@ The detailed plan is [docs/project-plan.md](docs/project-plan.md). If code and p
 - There is no presentation and no intermediate milestone: **only what can be verified from the repository counts.**
 - No paid cloud service; everything runs locally or on free GitHub services.
 
-### Features (the student's specification)
+### Features (the author's specification)
 
 1. **Hierarchical notes**: folders, notebooks, sections, pages. Page content is Markdown.
 2. **Page versions**: every save creates a new version; any earlier version can be restored.
@@ -45,19 +45,18 @@ The detailed plan is [docs/project-plan.md](docs/project-plan.md). If code and p
 5. **PDF export**: a page or a whole notebook, with table of contents; background job, trackable status, download link.
 6. **Look and feel**: aesthetic and functional, inspired by Apple's clarity, but with its own mood and logo.
 
-Approved addition: minimal sign-in (e-mail, password, session). Anything beyond this needs the student's approval.
+Approved addition: minimal sign-in (e-mail, password, session). Anything beyond this needs the author's approval.
 
 ## 2. Collaboration rules
 
-- **Language**: the code, the UI, all documentation, commits and PRs are in English. Conversation with the student is in Hungarian.
+- **Language**: the code, the UI, all documentation, commits and PRs are in English. Conversation with the author is in Hungarian.
 - **Ask before installing anything.** The machine has Docker Desktop, git, make, Python 3.11, uv, kubectl and gh. Every other tool runs from a container (toolbox). If that is not enough, ask first.
-- **What can only be done on a user interface** is requested from the student: exact steps, and how to recognise success.
-- **Before phase 7, remind the student** to raise Docker Desktop memory to 5 GB, and wait for confirmation.
+- **What can only be done on a user interface** is requested from the author: exact steps, and how to recognise success.
 - **Commit regularly**, in small, self-contained, green units.
 - **No AI attribution in commits or PRs**: no `Co-Authored-By`, "Generated with" or similar line. AI usage is documented in `docs/ai/` instead.
 - Pushing, pulling, opening and merging PRs is allowed. **Merge only when all checks are green**, as a merge commit (evidence refers to commit SHAs). Other remote changes (repository settings, deletions, force-push) need permission.
-- **Privacy**: the repository is public; the student's personal data (e-mail, local paths) must not get into files, logs or evidence. Commits use the GitHub noreply address set in the clone's local git config.
-- **Resource limits**: 8 GB RAM, about 3.8 GiB for the Docker VM, about 27 GB free disk. Recalculate the plan's memory budget before adding a component.
+- **Privacy**: the repository is public; the author's personal data (e-mail, local paths) must not get into files, logs or evidence. Commits use the GitHub noreply address set in the clone's local git config.
+- **Resource limits**: 8 GB RAM, 4.8 GiB for the Docker VM, about 27 GB free disk. Recalculate the plan's memory budget before adding a component.
 - Delete a Docker volume, image or cluster only if it belongs to this project. The machine holds other projects' volumes: **`docker system prune` and `docker volume prune` are forbidden.**
 
 ## 3. Engineering principles
@@ -96,7 +95,7 @@ Approved addition: minimal sign-in (e-mail, password, session). Anything beyond 
 - Do not claim that something works unless it was run. Always distinguish estimates from measurements.
 - Evidence contains: date, commit SHA, command, raw output or a CI run link, short interpretation.
 - Failed exercises are documented too, with the lesson learned; results are not embellished afterwards.
-- **AI log** (`docs/ai/log.md`): task, AI proposal, human decision, verification method, AI mistake found. Record a human review only if the student actually did it.
+- **AI log** (`docs/ai/log.md`): task, AI proposal, human decision, verification method, AI mistake found. Record a human review only if the author actually did it.
 
 ## 7. Planned commands
 

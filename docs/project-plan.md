@@ -270,7 +270,7 @@ flowchart LR
 | Address | `https://staging.open-notebook.localhost:8443` | `https://open-notebook.localhost:8443` |
 | api replicas | 1 | 2 with PodDisruptionBudget |
 | Update | automatic commit after a successful release | manual promotion with an approved PR |
-| Backup | none (sample data) | hourly |
+| Backup | on demand (`make backup ENV=staging`) | `make backup` before changes; not scheduled |
 
 **Release process** (details in [ADR 0008](adr/0008-flux-for-gitops.md))
 1. The `release` workflow commits the new chart version to `deploy/envs/staging`. A push made with `GITHUB_TOKEN` starts no new workflow, so there is no loop and no extra credential.
@@ -313,21 +313,21 @@ Targets are finalised after the load measurement. A short-lived local cluster do
 
 - **Load (k6):** baseline, peak, soak; thresholds are the SLOs. Identify the saturation point and bottleneck, with at most one measurement-based improvement and before/after data.
 - **Failure exercises:** R1, R2, database restart, faulty release. Each has a hypothesis, execution, detection, impact and recovery time.
-- **Backup:** hourly `pg_dump` with checksum, into a directory outside the cluster (it survives cluster deletion); 24 hourly and 7 daily copies are kept.
-- **Targets:** RPO ≤ 1 hour, RTO ≤ 15 minutes, with measured results.
+- **Backup:** `make backup` streams `pg_dump` with a checksum into a directory outside the cluster, so it survives the loss of the cluster; the newest 24 are kept. Backups are not scheduled on the development machine.
+- **Targets:** RTO ≤ 15 minutes (measured: about 4 minutes); RPO equals the time since the last backup, so it meets one hour only if backups are taken at least hourly.
 - **DR exercise:** known dataset → backup → delete cluster → `make cluster` → restore → matching row counts and content hashes → smoke test of search and version restore. The search index is derived data, so it can be rebuilt.
 - **Limitation:** the backup is on the same physical machine; real operation would need external, encrypted storage.
 - **Incident review:** a blameless review of an exercise that really took place: timeline, impact, root and contributing causes, what worked, actions with owner and deadline.
 
 ## 15. AI-assisted workflow
 
-The AI designs and codes, the student decides and accepts, and automated gates verify independently of both.
+The author defines the task, the rules and the plan, takes the decisions and supervises the work; the assistant implements, tests and documents; automated gates verify every change independently of its author.
 
-- **Guidance:** `CLAUDE.md` as a versioned work instruction; significant decisions in ADRs.
-- **Verification:** every AI change passes the same gates; CI must be green before merging. The student sets the goals and takes the decisions; because this is a one-person project, merges are delegated and recorded as such, and no review comments are kept.
-- **Log:** `docs/ai/log.md` – task, proposal, decision, verification, mistake found and its fix.
-- **Summary:** `docs/ai/summary.md` – what it was good for, where it erred, which gate caught which error, what had to be overruled by human decision.
-- **Privacy:** the AI receives no credentials; personal data does not enter the repository; the log contains only human reviews that really happened.
+- **Guidance:** `CLAUDE.md` as the versioned instruction of the assistant; significant decisions in ADRs.
+- **Supervision:** the author follows the work, approves or refuses actions, and corrects the scope and direction.
+- **Verification:** every change passes the same gates; pull requests are merged only when all checks are green.
+- **Record:** `docs/ai/log.md` per phase; `docs/ai/summary.md` for the supervision model and the assessment of the assistant.
+- **Privacy:** the assistant receives no credentials, and no personal data enters the repository.
 
 ## 16. Implementation phases
 
@@ -346,7 +346,7 @@ Status: ☐ planned · ◐ in progress · ☑ verified
 | 8 | GitOps | Flux, staging/prod, promotion, rollback | faulty release rolls back automatically; `git revert` exercised | ☑ [evidence](evidence/phase-08-gitops.md) |
 | 9 | Observability | metrics, logs, dashboards, SLOs, alerts | promtool green; one request can be traced through the logs | ☑ [evidence](evidence/phase-09-observability.md) |
 | 10 | Reliability | load, failure exercises, DR, incident review | measured RTO/RPO; k6 report; R1, R2, R4 evidence | ☑ [evidence](evidence/phase-10-reliability.md) |
-| 11 | Closing | README, evidence index, AI summary, clean-environment trial | the README steps work literally from a fresh clone | ☑ [evidence](evidence/README.md) |
+| 11 | Closing | README, evidence index, AI summary, clean-environment trial | the README steps work from a fresh checkout (CI and clean-room workflows) | ☑ [evidence](evidence/README.md) |
 
 Metrics and structured logs are part of the code from phase 1; phase 9 adds their collection and interpretation. The order ensures that every phase ends in a working state.
 
@@ -379,7 +379,7 @@ Metrics and structured logs are part of the code from phase 1; phase 9 adds thei
 
 ## 19. Decisions and manual steps
 
-| # | Question | Decision (student, 2026-11-22) |
+| # | Question | Decision (author, 2026-11-22) |
 |---|---|---|
 | D1 | Sign-in, which the specification does not mention | Yes, minimal: e-mail, password, session |
 | D2 | UI, code and documentation language | English |
@@ -391,4 +391,4 @@ Metrics and structured logs are part of the code from phase 1; phase 9 adds thei
 
 | # | Manual step on a UI | When |
 |---|---|---|
-| M1 | Docker Desktop → Settings → Resources → Memory: 5 GB, Apply & restart | the student is reminded before phase 7 |
+| M1 | Docker Desktop → Settings → Resources → Memory: 5 GB, Apply & restart | done before phase 7 |

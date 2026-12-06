@@ -18,4 +18,5 @@ Planned decisions are listed in the [project plan](../project-plan.md#41-main-de
 | [0010](0010-secrets-generated-per-cluster.md) | Secrets generated per cluster | Accepted |
 | [0011](0011-layers-of-infrastructure-code.md) | Layers of infrastructure code | Accepted |
 | [0012](0012-toolbox-container.md) | Toolbox container | Accepted |
+| [0013](0013-session-sign-in.md) | Sign-in with sessions and ownership | Accepted |
 | [0014](0014-metrics-without-log-aggregation.md) | Metrics with Prometheus and Grafana, logs without aggregation | Accepted |

@@ -25,4 +25,4 @@ Where each grading area is proven. Every file states its date, commit and the co
 
 ## State at hand-in
 
-Staging runs 0.1.9, prod 0.1.4: prod was rolled back in the exercise of phase 8 and not promoted again. Open Dependabot pull requests were left for the normal monthly review.
+Staging and prod run release 0.1.10. Prod was promoted through [#33](https://github.com/ISlothI/open-notebook/pull/33); the [GitHub release v0.1.10](https://github.com/ISlothI/open-notebook/releases/tag/v0.1.10) was created by the `publish-release` workflow, and the data restored in the recovery exercise was still present after the upgrade.

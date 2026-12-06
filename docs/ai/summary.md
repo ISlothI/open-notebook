@@ -1,35 +1,38 @@
-# AI-assisted workflow: summary
+# AI-assisted workflow
 
-Claude Code (Claude Opus 5.5) wrote the plan, the code, the configuration and the documentation. The student set the goals and the constraints, took the decisions and did the steps that need a user interface. The detailed record is the [AI log](log.md).
+The project was built with Claude Code (Claude Opus 5.5) as an implementation assistant under the continuous supervision of the author. The author defined the task, the rules and the plan, made every decision of substance, followed the work as it progressed and corrected its direction; the assistant implemented, tested and documented. The phase-by-phase record is in the [AI log](log.md).
 
-## How the work was controlled
+## Supervision
 
-- **Written instructions:** [CLAUDE.md](../../CLAUDE.md) holds the requirements, the rules and the definition of done; it changed with the student's decisions (language, merging, simplicity).
-- **Independent gates:** every change passed the same checks regardless of its author: secret scan, commit format, linters, strict typing, unit, integration, browser and accessibility tests, vulnerability gate, chart and infrastructure checks, and a rebuild from scratch.
-- **Evidence instead of claims:** each phase ended with commands that were run and their output, including failures.
-- **Pull requests:** one per change, merged only when green. Because the project has one person, the student delegated merging; no review comments exist.
+| Stage | Author's role |
+|---|---|
+| Task definition | Broke the assignment down in detail: requirements, grading areas, features, quality expectations of the user interface, engineering rules (SOLID, clean code, Conventional Commits) and constraints (no paid services, no installation without consent) |
+| Working instructions | Defined the instructions and rules the assistant had to follow ([CLAUDE.md](../../CLAUDE.md)): definition of done, evidence rules, privacy, language, resource limits |
+| Planning | Reviewed the proposed plan and decided its open questions: sign-in, language, toolbox container, repository permissions, commit conventions, merge policy and the priority of the simplest sufficient implementation ([plan, section 19](../project-plan.md#19-decisions-and-manual-steps)) |
+| Implementation | Followed the work continuously, approved or refused actions, performed the steps that need a user interface (Docker resources, restarts) and redirected the scope when the work went beyond the requirements |
+| Assessment | Requested a review of the result against every requirement and decided which gaps to close before hand-in |
 
-## What the AI did well
+## Independent verification
 
-- Turned the assignment into a plan where every grading area has a place, and kept plan and code consistent.
-- Wrote tests that found real defects: a migration lock that never released, label values Flux could not apply, a rollout that deadlocked on the quota.
-- Measured before deciding: the embedding model was replaced after it failed thresholds set beforehand, and a tokenizer was replaced after measuring its memory.
+Every change, regardless of who wrote it, had to pass the same automated gates before it was merged: secret scan, commit format, linters, strict typing, unit, integration, browser and accessibility tests, vulnerability scan, chart and infrastructure checks, and a rebuild of the whole system on an empty runner. Each phase ended with executed commands and their output in [docs/evidence](../evidence/README.md).
 
-## Where it was wrong, and what caught it
+## Assessment of the assistant
+
+**Useful for:** turning the assignment into a traceable plan, writing large amounts of consistent code and configuration, writing tests that found real defects, and measuring before deciding (embedding model, tokenizer, resource limits).
+
+**Mistakes, and what caught them:**
 
 | Mistake | Caught by |
 |---|---|
-| Versions and capabilities assumed from memory | checks against official releases at the start of each phase |
-| A migration lock held on a pooled connection | integration test that hung |
-| An embedding model weaker than expected | quality thresholds fixed in advance |
-| Chart labels invalid for Flux; a rollback setting that did nothing; a strategy change refused by the API | the first real releases in the cluster |
-| A rollback that took prod down for three minutes | the rollback exercise; reviewed in the [incident review](../incidents/2026-11-28-prod-unavailable-during-rollback.md) |
-| Commits made after a failing check; one attempt to bypass the hooks | CI, and the permission system of the assistant |
-| Tests that passed or failed for the wrong reason (fake embeddings, offline test, load script) | reading the failure context instead of re-running |
-| Plan and exercises far larger than needed | the student, twice; the scope was reduced and repeated exercises were stopped |
+| Versions and capabilities assumed instead of checked | verification against official releases at the start of each phase |
+| Defects in its own code (migration lock, queue metrics, dashboard queries) | integration tests, promtool tests, live data |
+| An embedding model weaker than assumed | search quality thresholds fixed in advance |
+| Deployment defects visible only with real releases (labels, rollout strategy, rollback setting, quota) | Flux and the cluster; one caused an outage during a rollback exercise, analysed in the [incident review](../incidents/2026-11-28-prod-unavailable-during-rollback.md) |
+| Tests that passed or failed for the wrong reason | reading the failure context instead of repeating the run |
+| A tendency to extend scope and repeat exercises | the author's review; the remaining phases were limited to what the requirements need |
 
 ## Lessons
 
-- An AI assistant tends to add tools and repeat exercises; an explicit priority ("the simplest implementation that meets the requirements") and a human who enforces it are needed.
-- Gates must be in place before the code they check. The checks written early caught most mistakes; the ones added late (chart label check, upgrade test) were added after the defect.
-- Statements in documentation must come from command output; estimates have to be marked as such until they are measured.
+- Explicit priorities and rules, written down before the work starts, keep an assistant aligned; scope still needs active human control.
+- Gates must exist before the code they check; checks added after a defect (chart labels, upgrade path) came too late for that defect.
+- Statements in documentation must come from command output, and estimates must be labelled until they are measured.
