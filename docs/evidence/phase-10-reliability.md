@@ -42,7 +42,7 @@ Before the upgrade|written at 21:49:08
 
 **This run was not clean.** It was interrupted twice by the environment, and the times above cover the uninterrupted part (rebuild to verification):
 
-1. The file sharing of Docker Desktop failed (`Resource deadlock avoided`, later `Input/output error`) after the Docker VM had kept about 1800 project files open, 1290 of them loose git objects. Docker Desktop was restarted by the student, the git objects were packed, and the affected files were recreated with the same content.
+1. The file sharing of Docker Desktop failed (`Resource deadlock avoided`, later `Input/output error`) after the Docker VM had kept about 1800 project files open, 1290 of them loose git objects. Docker Desktop was restarted, the git objects were packed, and the affected files were recreated with the same content.
 2. The script waited for the HelmRelease before Flux had created it; it now waits for its existence first.
 
 A second complete run also restored the data (`3|9|6` before and after), but the rebuild step failed: on a fresh cluster Grafana needs longer than the default five minutes of Helm. Its timeout was raised to 15 minutes; `make cluster` and `make cluster-check` then passed.
