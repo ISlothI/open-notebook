@@ -33,3 +33,5 @@ Every new secret is recorded here in the change that introduces it.
 - Files that git does not track are scanned only when staged.
 - The ops toolbox gets the Docker socket, which equals administrator rights on the Docker host.
 - Both environments share one node and one control plane; a fault there affects both.
+- `main` has no branch protection; merging only green pull requests is a working rule, not a technical control. The release workflow pushes the staging version to `main` with its own token.
+- Flux reads the desired state from the public repository without credentials; a private repository would need a read-only token.

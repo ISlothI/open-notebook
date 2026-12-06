@@ -46,7 +46,7 @@ Then open <https://localhost:9443>. The certificate is issued by a local CA crea
 
 ## Local cluster and GitOps
 
-Needs about 4.5 GiB of memory for Docker.
+Needs about 4.5 GiB of memory for Docker. Flux reads the desired state from this repository on GitHub, which therefore has to be public.
 
 ```sh
 make cluster        # cluster, namespaces, secrets, Flux; then Flux deploys staging and prod from Git
