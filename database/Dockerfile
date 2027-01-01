@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM pgvector/pgvector:pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
+FROM pgvector/pgvector:pg18-trixie@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # The server never runs as root, so the vulnerable helper that drops root is not needed.
 # Security updates are applied, because fixes appear faster than new base images. PostgreSQL
